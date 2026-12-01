@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1115">
+<link rel="manifest" href="/automation.webmanifest">
+<link rel="apple-touch-icon" href="/ffauto-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="أتمتة فاستر">
+<meta name="robots" content="noindex">
+<title>الأتمتة والطلبات — فاستر فولو</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--line:#262b36;--tx:#e8eaf0;--mu:#9aa3b2;--p:#ffb21a;--ok:#22c55e;--bad:#f87171;--bl:#60a5fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;font-size:14px}
+.w{max-width:1100px;margin:0 auto;padding:16px}h1{font-size:19px;margin:6px 0 4px}h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+input,textarea,select{width:100%;background:#0d0f13;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit}
+textarea{min-height:150px;line-height:1.7}
+button{background:var(--p);color:#1b1206;border:0;border-radius:10px;padding:8px 13px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+button.g{background:#2a3040;color:var(--tx)}button.r{background:#3a1d1d;color:var(--bad)}button.sm{padding:5px 10px;font-size:12.5px}button[disabled]{opacity:.6;cursor:wait}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 140px}.row>.nf{flex:0 0 auto}.mu{color:var(--mu);font-size:12.5px}
+.b{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;background:#2a3040;white-space:nowrap}.b.ok{background:#12301f;color:var(--ok)}.b.bad{background:#3a1d1d;color:var(--bad)}.b.p{background:#3a2c0f;color:var(--p)}.b.bl{background:#132a45;color:var(--bl)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12.5px}td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}th{color:var(--mu);font-weight:600;white-space:nowrap}
+.tabs{display:flex;gap:6px;margin:10px 0 12px;flex-wrap:wrap}.tabs button{background:#2a3040;color:var(--tx)}.tabs button.on{background:var(--p);color:#1b1206}
+#msg{position:fixed;bottom:16px;left:16px;right:16px;max-width:560px;margin:auto;padding:12px 14px;border-radius:12px;background:#12301f;color:#d1fae5;display:none;z-index:9}#msg.e{background:#3a1d1d;color:#fecaca}
+label.ck{display:inline-flex;gap:6px;align-items:center;flex:0 0 auto}label.ck input{width:auto}
+.lb{display:block;font-size:12px;color:var(--mu);margin-bottom:4px}
+.warn{background:#2a200b;border:1px solid #5a4210;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.8;margin-bottom:10px}
+.det td{background:#12151b}.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 14px;margin-bottom:10px}.kv div{font-size:12.5px}.kv b{color:var(--mu);font-weight:600;margin-left:4px}
+.it{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0}.it .f{font-size:12.5px;color:#cfd5df;margin-top:3px;word-break:break-all;user-select:text;-webkit-user-select:text}.it .f button{margin-right:6px;vertical-align:middle}.det td{user-select:text;-webkit-user-select:text}.it .f b{color:var(--mu);font-weight:600}
+tr.o{cursor:pointer}tr.o:hover td{background:#1b1f28}.cp{cursor:pointer;border-bottom:1px dashed var(--mu)}
+[hidden]{display:none!important}
+.em-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}.em-k div{background:#0d0f13;border:1px solid var(--line);border-radius:10px;padding:8px 10px}.em-k small{display:block;color:var(--mu);font-size:11.5px}.em-k b{font-size:16px}
+.em-ch{display:flex;align-items:flex-end;gap:3px;height:110px;border-bottom:1px solid var(--line);direction:ltr}.em-ch button{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;background:none;padding:0;border-radius:0}.em-ch span{width:100%;background:#3a2c0f;border-radius:4px 4px 0 0}.em-ch button.on span,.em-ch button:hover span{background:var(--p)}.em-ch i{font-style:normal;font-size:9.5px;color:var(--mu)}
+.em-d{display:flex;gap:3px;direction:ltr}.em-d i{flex:1;text-align:center;font-style:normal;font-size:10px;color:var(--mu)}
+.ins{border-radius:10px;padding:8px 10px;margin:5px 0;font-size:13px;border:1px solid var(--line)}.ins.good{background:#12301f;color:#bbf7d0}.ins.warn{background:#2a200b;color:#fde68a}.ins.bad{background:#3a1d1d;color:#fecaca}.ins.info{background:#151922;color:#cbd5e1}
+.fl{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}.fl .st{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mu)}.fl .st b{color:var(--tx)}
+.stp{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;background:#12151b}.stp textarea{min-height:140px;font-size:12.5px;direction:rtl}.pv{background:#fff;color:#222;border-radius:8px;padding:10px;font-size:13px;line-height:1.8;margin-top:6px;max-height:260px;overflow:auto}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+td.ck,th.ck{width:30px;text-align:center}td.ck input,th.ck input{width:18px;height:18px;accent-color:var(--p);cursor:pointer}
+#bulkBar{position:fixed;left:0;right:0;bottom:0;z-index:8;background:#1d2230;border-top:2px solid var(--p);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;box-shadow:0 -6px 20px #0008}
+#bulkBar b{color:var(--p)}body.hasbulk .w{padding-bottom:90px}body.hasbulk #msg{bottom:78px}
+#instB{display:none}
+@media (max-width:760px){
+ body{font-size:15px}.w{padding:10px 10px 80px}h1{font-size:17px}.w>p.mu{display:none}
+ input,select,textarea{font-size:16px}button{padding:10px 14px}button.sm{padding:8px 11px;font-size:13px}
+ .tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;position:sticky;top:0;z-index:5;background:var(--bg);margin:0 -10px 10px;padding:8px 10px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:0 0 auto}
+ .c{padding:11px;border-radius:12px}
+ #ordT,#ordT tbody{display:block}#ordT tr:first-child{display:flex;align-items:center;gap:6px}#ordT tr:first-child th{border:0;padding:2px 0}#ordT tr:first-child th:not(.ck){display:none}#ordT tr:first-child th.ck::after{content:"تحديد الكل";font-size:12.5px;color:var(--mu);margin-right:6px}#ordT tr:first-child th.ck{width:auto;display:flex;align-items:center}
+ #ordT tr.o{display:grid;grid-template-columns:34px 1fr auto;gap:2px 8px;border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;background:#13161d}
+ #ordT tr.o td{display:block;border:0;padding:1px 0}
+ #ordT tr.o td.ck{grid-row:1/span 3;padding-top:2px}
+ #ordT tr.o td[data-l=id]{grid-column:2}#ordT tr.o td[data-l=st]{grid-column:3;grid-row:1;text-align:left}
+ #ordT tr.o td[data-l=tm]{grid-column:3;grid-row:2;text-align:left;font-size:12px;color:var(--mu)}
+ #ordT tr.o td[data-l=sv]{grid-column:2/span 2;font-size:13px}
+ #ordT tr.o td[data-l=am]{grid-column:2}#ordT tr.o td[data-l=nt]{grid-column:3;text-align:left}
+ #ordT tr.o td[data-l=cs]{display:none}
+ #ordT tr.det{display:block;margin:-6px 0 10px}#ordT tr.det td{display:block;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;padding:10px}
+ .kv{grid-template-columns:1fr}#ordT tr.o:hover td{background:none}
+ .tw{overflow:visible}
+}
+@media (display-mode:standalone){body{padding-top:env(safe-area-inset-top)}}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="row" style="justify-content:space-between"><h1 class="nf">الأتمتة والطلبات</h1><button class="g sm nf" id="instB">📲 ثبّت التطبيق</button></div>
+  <p class="mu">طلبات سلة الواردة، تحويل الطلب لمكتمل تلقائياً، السلات المتروكة على الواتساب، وأتمتة الإيميل.</p>
+  <div class="c" id="login">
+    <div class="row"><input id="pw" type="password" placeholder="كلمة مرور لوحة التحكم" autocomplete="current-password"><button id="go" class="nf">دخول</button></div>
+    <label class="ck mu" style="margin-top:8px"><input type="checkbox" id="rem"> تذكّرني على هالجهاز (لا تفعّلها على جهاز مشترك)</label>
+  </div>
+  <div id="app" hidden>
+    <div class="tabs" id="tabs"><button data-t="orders" class="on">الطلبات وحالتها</button><button data-t="salla">طلبات سلة الواردة</button><button data-t="carts">السلات المتروكة</button><button data-t="tools">رسائل العملاء</button><button data-t="manual">طلب يدوي</button><button data-t="email">📧 أتمتة الإيميل</button><button data-t="ref">🎁 الإحالات</button><button data-t="gifts">🎁 الهدايا التجريبية</button></div>
+
+    <div data-p="orders">
+      <div class="c">
+        <h2>تحويل الطلب لمكتمل تلقائياً <button class="g sm nf" id="runF">فحص الآن</button></h2>
+        <p class="mu" style="margin-top:0">النظام يسأل المزود كل 10 دقايق. لما تكتمل كل خدمات الطلب يصير "مكتمل"، وإذا كان طلب سلة يتحوّل "مكتمل" في سلة تلقائياً. إذا المزود رجّع ملغي أو جزئي يوصلك إيميل.</p>
+        <div class="row" style="margin-bottom:8px"><input id="oq" placeholder="ابحث برقم الطلب، رقم رمز، رقم سلة، الجوال، الإيميل، اليوزر أو الرابط"><select id="of" class="nf" style="width:auto"><option value="">كل الحالات</option><option value="completed">مكتمل</option><option value="processing">جاري التنفيذ</option><option value="manual">تنفيذ يدوي</option><option value="attention">يحتاج مراجعة</option><option value="canceled">ملغي</option></select></div>
+        <div class="row" style="margin:0 0 8px"><span class="mu">اضغط على أي طلب يفتح تفاصيله كاملة.</span><button class="g sm nf" id="bulkR">إعادة تنفيذ كل الطلبات اليدوية</button><button class="g sm nf" id="costB">تحديث التكاليف</button><button class="g sm nf" id="csvB">تصدير CSV</button></div>
+        <div class="em-k" id="ordSum"></div>
+<p class="mu" style="margin:0 0 8px">التكلفة = اللي خصمه المزود فعلياً للطلب (الدولار × 3.75). صافي الربح = المبلغ المدفوع (بعد كود الخصم) − تكلفة المزود − رسوم الدفع. يطلع الصافي لما تنعرف تكلفة كل عناصر الطلب.</p>
+<div class="row" style="margin:0 0 8px;align-items:center;gap:6px;flex-wrap:wrap"><span class="mu">رسوم سلة</span><input type="number" step="0.01" min="0" id="fsP" style="width:70px">%<span class="mu">+</span><input type="number" step="0.01" min="0" id="fsF" style="width:70px">ر.س<span class="mu" style="margin-inline-start:12px">رسوم رمز</span><input type="number" step="0.01" min="0" id="frP" style="width:70px">%<span class="mu">+</span><input type="number" step="0.01" min="0" id="frF" style="width:70px">ر.س<button class="g sm nf" id="feeSave">حفظ الرسوم</button></div>
+<div class="tw"><table id="ordT"></table></div>
+      </div>
+    </div>
+
+    <div data-p="salla" hidden>
+      <div class="c">
+        <h2>وضع ربط سلة: <span id="modeB"></span></h2>
+        <div class="warn" id="modeW"></div>
+        <div class="row"><button class="nf" id="modeBtn"></button><span class="mu" id="modeNote"></span></div>
+      </div>
+      <div class="c">
+        <h2>طلبات سلة اللي وصلت للمنصة</h2>
+        <div class="tw"><table id="hookT"></table></div>
+      </div>
+    </div>
+
+    <div data-p="carts" hidden>
+      <div class="c">
+        <h2>رسالة السلة المتروكة على الواتساب <span id="cartsOn"></span></h2>
+        <div class="warn">حماية الرقم من الحظر: رسالة وحدة بس لكل سلة، ما نكرر لنفس الرقم خلال 14 يوم، فاصل بين كل رسالة والثانية، حد يومي، وإرسال بأوقات النهار بتوقيت السعودية فقط. والعميل اللي كمّل طلبه ما توصله رسالة.</div>
+        <div class="row">
+          <div><span class="lb">التشغيل</span><select id="cEn"><option value="1">شغّال</option><option value="0">موقف</option></select></div>
+          <div><span class="lb">يرسل بعد (دقيقة من آخر نشاط للعميل بالسلة)</span><input id="cDelay" inputmode="numeric"></div>
+          <div><span class="lb">الحد اليومي للرسائل</span><input id="cCap" inputmode="numeric"></div>
+          <div><span class="lb">أقل فاصل بين رسالتين (دقيقة)</span><input id="cGap" inputmode="numeric"></div>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <div><span class="lb">من الساعة (السعودية)</span><input id="cFrom" inputmode="numeric"></div>
+          <div><span class="lb">إلى الساعة</span><input id="cTo" inputmode="numeric"></div>
+          <div><span class="lb">تجاهل السلة بعد (ساعة)</span><input id="cMax" inputmode="numeric"></div>
+        </div>
+        <div style="margin-top:8px"><span class="lb">نص الرسالة — المتغيرات: {name} {items} {total} {link}</span><textarea id="cMsg"></textarea></div>
+        <div class="row" style="margin-top:8px"><button class="nf" id="cSave">حفظ الإعدادات</button><button class="g nf" id="cReset">النص الافتراضي</button><span class="mu" id="cStat"></span></div>
+      </div>
+      <div class="c">
+        <h2>السلات المتروكة</h2>
+        <div class="tw"><table id="cartT"></table></div>
+      </div>
+    </div>
+    <div data-p="tools" hidden>
+      <div class="c">
+        <h2>رسالة تسليم الحساب (واتساب العميل)</h2>
+        <p class="mu" style="margin-top:0">المتغيرات: {name} {product} {order} {fields} = بيانات الحساب (يوزر/باسورد…) · {note} = تعليمات المنتج · {link} = رابط صفحة الحساب (لازم) · {track} = رابط تتبع الطلب</p>
+        <label class="ck" style="margin-bottom:8px"><input type="checkbox" id="tData"> أرسل بيانات الحساب داخل الرسالة نفسها (مثل سلة سينك) — لو مقفل يوصله الرابط بس</label>
+        <textarea id="tAcc"></textarea>
+      </div>
+      <div class="c">
+        <h2>رسالة اكتمال الطلب (واتساب العميل)</h2>
+        <p class="mu" style="margin-top:0">توصل العميل لما يكتمل طلبه عند المزود (المتابعين، اللايكات…). المتغيرات: {name} {product} {order} {track}</p>
+        <label class="ck" style="margin-bottom:8px"><input type="checkbox" id="tDoneOn"> شغّال</label>
+        <textarea id="tDone" style="min-height:110px"></textarea>
+      </div>
+      <div class="c">
+        <h2>تنبيه واتساب لك</h2>
+        <label class="ck"><input type="checkbox" id="tAdm"> أرسل لواتساب الأدمن أي طلب فيه عنصر يحتاج تدخل (ما له ربط، المخزون خلص، خطأ مزود…)</label>
+      </div>
+      <div class="row"><button class="nf" id="tSave">حفظ</button><button class="g nf" id="tReset">النصوص الافتراضية</button></div>
+    </div>
+
+    <div data-p="manual" hidden>
+      <div class="c">
+        <h2>إنشاء طلب يدوي</h2>
+        <p class="mu" style="margin-top:0">للطلبات اللي توصلك برا المتجر (واتساب، تحويل…). ينفذ مثل طلب سلة بالضبط: المزود أو مخزون الحسابات، ويرسل للعميل على الواتساب.</p>
+        <span class="lb">المنتج</span><input id="mP" list="mPL" placeholder="اكتب اسم المنتج أو رقمه"><datalist id="mPL"></datalist>
+        <div id="mOpts" style="margin-top:8px"></div>
+        <div class="row" style="margin-top:8px">
+          <div><span class="lb">الكمية</span><input id="mQ" inputmode="numeric" value="1"></div>
+          <div><span class="lb">جوال العميل (واتساب)</span><input id="mPh" dir="ltr" placeholder="05xxxxxxxx"></div>
+          <div><span class="lb">اسم العميل</span><input id="mN"></div>
+          <div><span class="lb">المبلغ (ر.س)</span><input id="mA" inputmode="decimal"></div>
+        </div>
+        <div style="margin-top:8px"><button class="g sm" type="button" id="mAdd">➕ أضف المنتج للطلب وأختار منتج ثاني</button></div><div id="mCart"></div>
+        <div style="margin-top:8px"><span class="lb">ملاحظة داخلية</span><input id="mNote" placeholder="مثلاً: تحويل بنكي من فلان"></div>
+        <div class="row" style="margin-top:10px"><button class="nf" id="mGo">نفّذ الطلب</button><span class="mu" id="mRes"></span></div>
+      </div>
+    </div>
+
+    <div data-p="email" hidden>
+      <div class="c" id="eTop">
+        <h2>أتمتة الإيميل <span id="eStatus"></span></h2>
+        <div id="ePaused"></div>
+        <div class="row">
+          <button class="nf" id="eOnAll">تشغيل الكل</button><button class="g nf" id="eOffAll">إيقاف الكل</button><button class="g nf" id="eRun">تشغيل المحرك الحين</button><button class="g nf" id="eReload">تحديث</button>
+        </div>
+        <p class="mu" id="eConn" style="margin-bottom:0"></p>
+      </div>
+      <div class="c">
+        <h2>📊 التقرير اليومي <select id="eDay" style="width:auto;flex:0 0 auto"></select> <span class="mu" id="eDayNote"></span></h2>
+        <div class="row" style="gap:6px;margin-bottom:6px" id="eMet"><button class="sm nf" data-m="sent">الإرسال</button><button class="g sm nf" data-m="clicks">الضغطات</button><button class="g sm nf" data-m="orders">الطلبات</button><button class="g sm nf" data-m="revenue">المبيعات</button><span class="mu">آخر 14 يوم — اضغط على اليوم لتقريره</span></div>
+        <div class="em-ch" id="eChart"></div><div class="em-d" id="eChartD"></div>
+        <div class="em-k" id="eKpi"></div>
+        <div id="eIns"></div>
+        <div class="tw"><table id="eFlowT"></table></div>
+        <p class="mu">أرقام الجدول حسب يوم الإرسال (فتح وضغط وطلبات الرسائل اللي انرسلت هاليوم حتى لو تفاعل العميل بعدين). «دخل» = عملاء دخلوا المسار هاليوم.</p>
+        <div class="g3" id="eBoxes"></div>
+        <div id="eTop5"></div>
+      </div>
+      <div class="c">
+        <h2>المسارات</h2>
+        <div id="eFlows"></div>
+      </div>
+      <div class="c">
+        <h2>الإعدادات العامة</h2>
+        <div class="g3" id="eGen"></div>
+        <p class="mu">الأكواد لازم تكون منشأة في سلة بنفس الاسم والنسبة، ومحدودة باستخدام واحد لكل عميل.</p>
+        <div class="row"><button class="nf" id="eGenSave">حفظ الإعدادات</button></div>
+      </div>
+      <div class="g3">
+        <div class="c"><h2>آخر الإرسالات</h2><div id="eRecent" style="max-height:420px;overflow:auto"></div></div>
+        <div class="c"><h2>سجل النظام</h2><div id="eLog" style="max-height:420px;overflow:auto"></div></div>
+      </div>
+    </div>
+    <div data-p="gifts" hidden>
+      <div class="c">
+        <h2>الهدايا التجريبية <span id="gStatus"></span> <button class="g sm nf" id="gReload">تحديث</button></h2>
+        <div class="em-k" id="gKpi"></div>
+        <div class="row" style="margin:8px 0;align-items:center;gap:8px;flex-wrap:wrap"><label style="display:flex;align-items:center;gap:6px;width:auto;margin:0"><input type="checkbox" id="gOn" style="width:auto"> الهدية مفعّلة</label><label style="display:flex;align-items:center;gap:6px;width:auto;margin:0">الحد اليومي <input type="number" id="gCap" min="0" max="5000" style="width:90px"></label><button class="g sm nf" id="gSave">حفظ</button><input id="gq" placeholder="ابحث بالإيميل، رقم العميل أو الرابط" style="flex:1;min-width:180px"></div>
+        <p class="mu" style="margin:0 0 8px">كل عميل مسجّل ياخذ هدية وحدة. الحالة تنقرأ من المزود مثل باقي الطلبات، و"اشترى بعدها" = طلبات مدفوعة بنفس الإيميل بعد الهدية.</p>
+        <div class="tw"><table id="gT"></table></div>
+      </div>
+    </div>
+    <div data-p="ref" hidden>
+      <div class="c">
+        <h2>برنامج ادعُ صديق <span id="rStatus"></span></h2>
+        <div class="em-k" id="rKpi"></div>
+        <p class="mu">رابط الانضمام للعملاء: <a href="/invite" target="_blank" style="direction:ltr">fasterfollow.store/invite</a> — أي عميل يطلب من المتجر ينفتح له ملف داعي تلقائي، والصديق ياخذ الكود من رابط <span style="direction:ltr">/r/CODE</span>.</p>
+      </div>
+      <div class="c">
+        <h2>الإعدادات</h2>
+        <div class="g3">
+          <div><span class="lb">الحالة</span><select id="rEn"><option value="1">شغّال</option><option value="0">موقف</option></select></div>
+          <div><span class="lb">كود خصم الصديق (لازم يكون منشأ في سلة)</span><input id="rCoupon" style="direction:ltr"></div>
+          <div><span class="lb">نسبة الخصم ٪ (للعرض — النسبة الفعلية من سلة)</span><input id="rPct" type="number"></div>
+          <div><span class="lb">مكافأة الداعي (ريال رصيد)</span><input id="rRew" type="number" step="0.5"></div>
+          <div><span class="lb">أقل قيمة لطلب الصديق</span><input id="rMin" type="number"></div>
+          <div><span class="lb">أقصى عدد أصدقاء مكافأين لكل داعي</span><input id="rMax" type="number"></div>
+        </div>
+        <div class="row" style="margin-top:10px"><button class="nf" id="rSave">حفظ</button><button class="g nf" id="rReload">تحديث</button></div>
+      </div>
+      <div class="g3">
+        <div class="c"><h2>أفضل الداعين</h2><div class="tw"><table id="rTop"></table></div></div>
+        <div class="c"><h2>السجل</h2><div id="rLog" style="max-height:420px;overflow:auto"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="msg"></div>
+<script>
+(function () {
+  var pw = ''; try { pw = sessionStorage.getItem('ffpw') || localStorage.getItem('ffpw') || ''; } catch (e) {}
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var mt; function say(t, e) { var m = $('msg'); m.textContent = t; m.className = e ? 'e' : ''; m.style.display = 'block'; clearTimeout(mt); mt = setTimeout(function () { m.style.display = 'none'; }, 4500); }
+  function api(p, method, body) {
+    return fetch(p, { method: method || 'GET', headers: { 'Content-Type': 'application/json', 'x-admin-password': pw }, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (r.status === 401) { try { sessionStorage.removeItem('ffpw'); localStorage.removeItem('ffpw'); } catch (e) {} throw new Error('كلمة المرور غير صحيحة'); } if (!r.ok) throw new Error(j.error || ('خطأ ' + r.status)); return j; }); });
+  }
+  function t(d) { if (!d) return '—'; var x = new Date(d); return isNaN(x) ? '—' : x.toLocaleString('ar-SA-u-nu-latn', { timeZone: 'Asia/Riyadh', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }); }
+  var FB = { completed: 'ok', attention: 'bad', manual: 'p', processing: 'bl', canceled: 'bad' };
+
+  var ORD = [], openO = null, SEL = {}, VIS = [];
+  function oStatus(o) {
+    var f = o.fulfillment, rs = o.providerResults || [];
+    if (f) return f;
+    if (!rs.length || rs.every(function (r) { return r.error || !r.providerOrderId; })) return { status: 'manual', statusAr: 'تنفيذ يدوي' };
+    return { status: 'processing', statusAr: 'بانتظار أول فحص' };
+  }
+  function fieldsHtml(obj) {
+    return Object.keys(obj || {}).filter(function (k) { return obj[k] !== '' && obj[k] != null; }).map(function (k) {
+      var v = String(obj[k]), lab = k === 'link' ? 'الرابط' : k === 'package' ? 'الباقة' : k === 'comments' ? 'التعليقات' : k;
+      var val = /^https?:\/\//.test(v) ? '<a href="' + esc(v) + '" target="_blank" rel="noopener noreferrer" style="color:var(--bl)">' + esc(v) + '</a>' : esc(v);
+      return '<div class="f"><b>' + esc(lab) + ':</b> ' + val + ' <button type="button" class="g sm nf" data-copy="' + esc(v) + '">نسخ</button></div>';
+    }).join('');
+  }
+  function detail(o) {
+    var kv = [
+      ['رقم الطلب', '<span class="cp" data-copy="' + esc(o.uniqueId) + '">' + esc(o.uniqueId) + '</span>'],
+      ['رقم طلب رمز', o.rmzOrderId ? '<span class="cp" data-copy="' + esc(o.rmzOrderId) + '">' + esc(o.rmzOrderId) + '</span>' : '<span class="mu">—</span>'],
+      o.sallaOrderId ? ['رقم طلب سلة', '<span class="cp" data-copy="' + esc(o.sallaReference || o.sallaOrderId) + '">' + esc(o.sallaReference || o.sallaOrderId) + '</span>'] : null,
+      ['وقت الدفع', t(o.paidAt)],
+      ['المبلغ', esc(o.amountSar != null ? (Math.round(o.amountSar * 100) / 100) + ' ر.س' : '—')],
+['تكلفة المزود', costCell(o)],
+['رسوم الدفع', o.feeSar > 0 ? esc(sar(o.feeSar)) + ' <span class="mu">(' + esc(o.feeLabel || '') + ')</span>' : '<span class="mu">—</span>'],
+['الخصم', o.discountSar > 0 ? esc(sar(o.discountSar)) : '<span class="mu">—</span>'],
+['صافي الربح', netCell(o)],
+      ['طريقة الدفع', esc(o.paymentMethod || '—')],
+      ['الكوبون', esc(o.couponCode || '—')],
+      ['العميل', esc(o.customerName || '—')],
+      ['الجوال', o.customerPhone ? '<span class="cp" dir="ltr" data-copy="' + esc(o.customerPhone) + '">' + esc(o.customerPhone) + '</span>' + ' <a href="https://wa.me/' + esc(String(o.customerPhone).replace(/\D/g, '')) + '" target="_blank" rel="noopener" style="color:var(--ok)">واتساب</a>' : '—'],
+      ['الإيميل', o.customerEmail ? '<span class="cp" data-copy="' + esc(o.customerEmail) + '">' + esc(o.customerEmail) + '</span>' : '—']
+    ].filter(Boolean).map(function (x) { return '<div><b>' + x[0] + ':</b>' + x[1] + '</div>'; }).join('');
+    var cs = o.cartSummary || [];
+    var cart = cs.map(function (e, ci) {
+      var base = String(e.name || '').split(' — ')[0];
+      var mine = (o.providerResults || []).filter(function (r) { var l = String(r.item || '').split(' ← ')[0]; return l === e.name || l.indexOf(base) === 0 || cs.length === 1; });
+      var needRetry = !mine.length || mine.some(function (r) { return !r.providerOrderId; }); var someSent = mine.some(function (r) { return r.providerOrderId; });
+      var allTxt = [e.name].concat(Object.keys(e.fields || {}).filter(function (k) { return e.fields[k]; }).map(function (k) { return e.fields[k]; })).join('\n');
+      return '<div class="it"><div><button type="button" class="sm nf" style="float:left" data-copy="' + esc(allTxt) + '">نسخ الكل</button><b>' + esc(e.name || '') + '</b>' + (e.qty > 1 ? ' × ' + esc(e.qty) : '') + (e.price != null ? ' <span class="mu">' + esc(e.price) + ' ر.س</span>' : '') + (e.hold ? ' <span class="b bad">' + esc(e.hold) + '</span>' : '') + '</div>' + (e.startCount != null ? '<div class="f"><b>عدد البدء:</b> ' + esc(Number(e.startCount).toLocaleString('en-US')) + (e.startHandle ? ' <span class="mu">(@' + esc(e.startHandle) + ')</span>' : '') + '</div>' : '') + fieldsHtml(e.fields) + (e.link && !(e.fields && e.fields.link) ? fieldsHtml({ link: e.link }) : '') +
+        (needRetry ? '<div class="row" style="margin-top:6px"><input class="rl" placeholder="رابط/يوزر بديل (اختياري)"><button class="sm nf rx" data-i="' + ci + '">' + (someSent ? 'إعادة إرسال اللي ما انرسل' : 'إعادة تنفيذ تلقائي') + '</button><button class="sm nf ma" data-i="' + ci + '">📩 إرسال حساب يدوي</button></div>' : '') + '</div>';
+    }).join('') || '<div class="mu">' + esc(o.services || '—') + '</div>';
+    var prov = (o.providerResults || []).map(function (r, i) {
+      var ps = r.providerStatus;
+      return '<div class="it">' + (r.accountLink ? '<button type="button" class="sm nf rpo" data-l="' + esc(r.accountLink) + '" style="float:left">🔁 استبدال الحساب</button>' : '') + '<div>' + esc(r.item || '') + '</div><div class="f">' +
+        (r.serviceId ? '<b>الخدمة:</b> ' + esc(r.provider || '') + ' #' + esc(r.serviceId) + ' · ' : '') + (r.quantity ? '<b>الكمية:</b> ' + esc(r.quantity) + ' · ' : '') +
+        (r.providerOrderId ? '<b>رقم طلب المزود:</b> <span class="cp" data-copy="' + esc(r.providerOrderId) + '">' + esc(r.providerOrderId) + '</span> ' : '') +
+        (ps ? '<span class="b ' + (String(ps.status).toLowerCase() === 'completed' ? 'ok' : 'bl') + '">' + esc(ps.statusAr || ps.status) + (ps.remains ? ' · باقي ' + esc(ps.remains) : '') + '</span>' : '') +
+        (r.costSar != null ? ' <span class="b">التكلفة: ' + esc(sar(r.costSar)) + '</span>' : '') +
+(ps && ps.startCount != null ? ' <span class="b">البدء: ' + esc(Number(ps.startCount).toLocaleString('en-US')) + '</span>' : '') +
+        (r.link ? '<div class="f"><b>الرابط المرسل:</b> ' + esc(r.link) + '</div>' : '') +
+        (r.error ? '<div class="f" style="color:var(--bad)"><b>السبب:</b> ' + esc(r.error) + '</div>' : '') + '</div></div>';
+    }).join('');
+    var f = oStatus(o);
+    var KIND = { 'admin-arab': 'أدمن المتابعين العرب', 'adm': 'أدمن المتابعين العرب', 'admin-snap-score': 'أدمن السكور', 'score': 'أدمن السكور', 'snap-guide': 'العميل (ملف الدليل)', 'guide': 'العميل (ملف الدليل)', 'admin-guide-miss': 'تنبيه للأدمن', 'accounts': 'العميل (بيانات الحساب)', 'acc': 'العميل (بيانات الحساب)', 'complete': 'العميل (اكتمل الطلب)', 'admin-need': 'تنبيه للأدمن (يحتاج تدخل)', 'provider-arab': 'مزود المتابعين العرب', 'prov': 'مزود المتابعين العرب' };
+    var wa = (o.wa || []).map(function (m) { return '<div class="f"><b>واتساب ' + esc(KIND[m.kind] || m.kind) + ':</b> <span dir="ltr">' + esc(m.to) + '</span> ' + (m.from ? '<span class="mu">(بدل ' + esc(m.from) + ')</span> ' : '') + (m.status === 'sent' ? '<span class="b ok">انرسل ' + esc(t(m.sentAt)) + '</span>' : m.status === 'failed' ? '<span class="b bad">ما وصل: ' + esc(m.error || '') + '</span>' : '<span class="b p">بالطابور</span>') +
+      (m.id ? ' <button type="button" class="g sm wrs" data-wid="' + esc(m.id) + '">إرسال لرقم ثاني</button>' : '') + (m.text ? ' <button type="button" class="g sm nf" data-copy="' + esc(m.text) + '">نسخ الرسالة</button>' : '') + '</div>'; }).join('');
+    return '<div class="kv">' + kv + '</div>' + (wa ? '<div class="it">' + wa + '</div>' : '') + '<h2 style="font-size:13.5px">اللي طلبه العميل</h2>' + cart +
+      (prov ? '<h2 style="font-size:13.5px;margin-top:10px">التنفيذ عند المزود</h2>' + prov : '') +
+      (isArab(o) ? '<div class="it" style="margin-top:10px"><b style="font-size:13px">مزود الواتساب:</b> <button type="button" class="sm nf wsup">📤 إعادة إرسال الطلب لمزود الواتساب</button> <span class="mu">يرسل نفس تفاصيل الطلب (بدون رقم الطلب والمبلغ) لمزود المتابعين العرب</span></div>' : '') +
+      '<div class="it" style="margin-top:10px"><b style="font-size:13px">تغيير حالة الطلب' + (o.sallaOrderId ? ' (تتحدّث في سلة كمان)' : '') + ':</b> <select class="sst-s nf" style="width:auto">' + [['in_progress', 'قيد التنفيذ'], ['completed', 'مكتمل'], ['under_review', 'بانتظار المراجعة'], ['canceled', 'ملغي']].map(function (x) { return '<option value="' + x[0] + '"' + ((f.status === 'completed' && x[0] === 'completed') || (f.status === 'canceled' && x[0] === 'canceled') ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select> <button type="button" class="sm nf sst">تحديث الحالة</button>' + (o.sallaStatusLog && o.sallaStatusLog.length ? '<div class="mu" style="margin-top:4px">' + o.sallaStatusLog.slice(0, 3).map(function (l) { var nm = { completed: 'مكتمل', in_progress: 'قيد التنفيذ', under_review: 'بانتظار المراجعة', canceled: 'ملغي' }[l.slug] || l.slug; return esc(t(l.at)) + ' · ' + esc(nm) + ' · ' + (l.ok ? 'انتحدث في سلة ✓' : l.queued ? 'بالطابور' : 'ما نفع: ' + esc(l.error || '')) + (l.by === 'auto' ? ' (تلقائي)' : ''); }).join('<br>') + '</div>' : '') + '</div>' +
+      (f.salla ? '<p class="mu">سلة: ' + esc(f.salla) + '</p>' : '') + (f.note ? '<p class="mu">' + esc(f.note) + '</p>' : '');
+  }
+  function isArab(o) {
+    if ((o.wa || []).some(function (m) { return /^(admin-arab|adm|provider-arab|prov)$/.test(m.kind); })) return true;
+    return (o.cartSummary || []).some(function (e) { var n = String(e.name || ''); return (/متابع/.test(n) && /عرب|خليج/.test(n)) || (/لايك/.test(n) && /إعلان|اعلان/.test(n)); });
+  }
+  function drawBulk() {
+    var ids = Object.keys(SEL), bb = $('bulkBar');
+    var sa = $('selAll'); if (sa) { var vs = VIS.filter(function (i) { return SEL[i]; }).length; sa.checked = VIS.length > 0 && vs === VIS.length; sa.indeterminate = vs > 0 && vs < VIS.length; }
+    if (!ids.length) { if (bb) bb.remove(); document.body.classList.remove('hasbulk'); return; }
+    if (!bb) { bb = document.createElement('div'); bb.id = 'bulkBar'; document.body.appendChild(bb); bb.addEventListener('click', bulkClick); }
+    document.body.classList.add('hasbulk');
+    bb.innerHTML = '<span>محدد <b>' + ids.length + '</b> طلب</span><button type="button" class="bk-go" data-s="completed">✅ تحويل لمكتمل</button><button type="button" class="g bk-go" data-s="in_progress">قيد التنفيذ</button><button type="button" class="g bk-x">إلغاء التحديد</button>';
+  }
+  function bulkClick(e) {
+    var b = e.target.closest('button'); if (!b || b.disabled) return;
+    if (b.classList.contains('bk-x')) { SEL = {}; drawOrders(); return; }
+    var ids = Object.keys(SEL), sl = b.getAttribute('data-s');
+    if (!ids.length) return;
+    if (!b.dataset.sure) { b.dataset.sure = 1; var tx = b.textContent; b.textContent = 'متأكد؟ (' + ids.length + ' طلب) اضغط مرة ثانية'; setTimeout(function () { if (b.isConnected) { delete b.dataset.sure; b.textContent = tx; } }, 5000); return; }
+    b.disabled = true; b.textContent = 'جاري التحديث…';
+    api('/api/admin/orders/bulk-status', 'POST', { ids: ids, slug: sl }).then(function (r) {
+      var fl = (r.failed || []);
+      say((r.message || 'تم ✓') + (fl.length ? ' — ' + fl.slice(0, 3).map(function (x) { return x.id + ': ' + x.error; }).join(' | ') : ''), fl.length ? 1 : 0);
+      SEL = {}; fl.forEach(function (x) { SEL[x.id] = 1; });
+      return loadOrders();
+    }).catch(function (er) { say(er.message, 1); drawBulk(); });
+  }
+  /* ── تكلفة الطلب وصافي الربح ── */
+function sar(n) { return (Math.round(Number(n) * 100) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' ر.س'; }
+function costCell(o) {
+  if (o.costSar != null) return esc(sar(o.costSar)) + (o.costState === 'partial' ? ' <span class="mu">(جزئي)</span>' : '');
+  return o.costState === 'pending' ? '<span class="mu">بانتظار المزود</span>' : '<span class="mu">—</span>';
+}
+function badItem(o) { return (o.providerResults || []).some(function (r) { return /cancel|refund|partial/i.test(String((r.providerStatus || {}).status || '')); }); }
+function netCell(o) {
+  if (o.netSar == null) return '<span class="mu">—</span>';
+  return '<b style="color:var(--' + (o.netSar < 0 ? 'bad' : 'ok') + ')" dir="ltr">' + esc(sar(o.netSar)) + '</b>' + (badItem(o) ? ' <span class="b bad">فيه ملغي/جزئي</span>' : '');
+}
+function feeTxt(o) { return o.feeSar > 0 ? '<div class="mu">رسوم الدفع ' + esc(sar(o.feeSar)) + '</div>' : ''; }
+function amtCell(o) {
+  var s = esc(o.amountSar != null ? (Math.round(o.amountSar * 100) / 100) + ' ر.س' : '—');
+  if (o.couponCode || o.discountSar > 0) s += '<div class="mu">' + (o.couponCode ? 'كود ' + esc(o.couponCode) : 'خصم') + (o.discountSar > 0 ? ' (−' + esc(sar(o.discountSar)) + ')' : '') + '</div>';
+  return s;
+}
+function drawSum(all) {
+  var n = 0, amt = 0, cost = 0, net = 0, ex = 0, fee = 0;
+  all.forEach(function (o) { if (o.netSar == null) return; if (badItem(o)) { ex++; return; } n++; amt += Number(o.amountSar) || 0; cost += Number(o.costSar) || 0; fee += Number(o.feeSar) || 0; }); net = amt - cost - fee;
+  $('ordSum').innerHTML = '<div><small>طلبات محسوبة التكلفة</small><b>' + n + '</b> <span class="mu">من ' + all.length + '</span></div>' +
+    '<div><small>مبيعاتها</small><b>' + esc(sar(amt)) + '</b></div>' +
+    '<div><small>تكلفة المزودين</small><b>' + esc(sar(cost)) + '</b></div>' +
+    '<div><small>رسوم الدفع (سلة/رمز)</small><b>' + esc(sar(fee)) + '</b></div>' +
+    '<div><small>صافي الربح</small><b style="color:var(--' + (net < 0 ? 'bad' : 'ok') + ')" dir="ltr">' + esc(sar(net)) + '</b></div>' +
+    '<div><small>هامش الربح</small><b>' + (amt > 0 ? Math.round(net / amt * 1000) / 10 + '%' : '—') + '</b></div>' +
+    '<div><small>مستبعدة من المجموع (ملغي/جزئي عند المزود)</small><b>' + ex + '</b></div>';
+}
+var costAuto = false;
+function syncCosts(quiet) {
+  return api('/api/admin/orders/costs/sync', 'POST', {}).then(function (r) { return loadOrders().then(function () { if (!quiet) say(r.busy ? 'التحديث شغّال حالياً، جرّب بعد شوي' : 'تحدّثت التكاليف ✓ (' + (r.saved || 0) + ' عنصر)'); }); })
+    .catch(function (e) { if (!quiet) say(e.message, 1); });
+}
+function drawOrders() {
+    var q = ($('oq').value || '').trim().toLowerCase(), fs = $('of').value;
+    var list = ORD.filter(function (o) {
+      if (fs && oStatus(o).status !== fs) return false;
+      if (!q) return true;
+      return JSON.stringify([o.uniqueId, o.rmzOrderId, o.sallaOrderId, o.sallaReference, o.customerPhone, o.customerEmail, o.customerName, o.cartSummary, o.services, (o.providerResults || []).map(function (r) { return r.providerOrderId; })]).toLowerCase().indexOf(q) >= 0;
+    });
+var all = list; list = list.slice(0, 150); drawSum(all);
+    $('ordT').innerHTML = '<tr><th class="ck"><input type="checkbox" id="selAll" title="تحديد الكل"></th><th>الطلب</th><th>الوقت</th><th>الخدمات</th><th>المبلغ</th><th>التكلفة والرسوم</th><th>صافي الربح</th><th>الحالة</th></tr>' + (list.length ? list.map(function (o) {
+      var f = oStatus(o);
+      var names = (o.cartSummary || []).map(function (e) { return esc(e.name || ''); }).join('<br>') || esc(o.services || '');
+      var row = '<tr class="o" data-o="' + esc(o.uniqueId) + '"><td class="ck"><input type="checkbox" class="oc"' + (SEL[o.uniqueId] ? ' checked' : '') + '></td><td data-l="id"><b>' + esc(o.uniqueId) + '</b>' + (o.rmzOrderId ? '<div class="mu">رمز #' + esc(o.rmzOrderId) + '</div>' : '') + (o.sallaOrderId ? '<div class="mu">سلة ' + esc(o.sallaReference || o.sallaOrderId) + '</div>' : '') + '</td><td data-l="tm">' + t(o.paidAt) + '</td><td data-l="sv">' + names + '</td><td data-l="am">' + amtCell(o) + '</td><td data-l="cs">' + costCell(o) + feeTxt(o) + '</td><td data-l="nt">' + netCell(o) + '</td><td data-l="st"><span class="b ' + (FB[f.status] || '') + '">' + esc(f.statusAr) + '</span></td></tr>';
+      return row + (openO === o.uniqueId ? '<tr class="det"><td colspan="8">' + detail(o) + '</td></tr>' : '');
+    }).join('') : '<tr><td colspan="8" class="mu">ما فيه طلبات مطابقة</td></tr>');
+    VIS = list.map(function (o) { return o.uniqueId; }); drawBulk();
+  }
+  function loadOrders() {
+    loadFees().catch(function () {});
+    return api('/api/admin/orders').then(function (list) { ORD = list || []; drawOrders(); if (!costAuto && ORD.some(function (o) { return o.costState === 'pending' || o.costState === 'partial'; })) { costAuto = true; syncCosts(true); } });
+  }
+  $('oq').addEventListener('input', drawOrders);
+  $('of').addEventListener('change', drawOrders);
+  $('ordT').addEventListener('click', function (e) {
+    if (e.target.id === 'selAll') { var on = e.target.checked; VIS.forEach(function (i) { if (on) SEL[i] = 1; else delete SEL[i]; }); drawOrders(); return; }
+    var oc = e.target.closest('.oc, td.ck');
+    if (oc) { var trc = oc.closest('tr.o'), cb = trc.querySelector('.oc'), oidc = trc.getAttribute('data-o'); if (e.target !== cb) cb.checked = !cb.checked; if (cb.checked) SEL[oidc] = 1; else delete SEL[oidc]; drawBulk(); return; }
+    var wsup = e.target.closest('.wsup');
+    if (wsup) {
+      if (wsup.disabled) return;
+      var oidw = wsup.closest('tr.det').previousElementSibling.getAttribute('data-o');
+      if (!wsup.dataset.sure) { wsup.dataset.sure = 1; wsup.textContent = 'متأكد؟ اضغط مرة ثانية للإرسال'; setTimeout(function () { if (wsup.isConnected) { delete wsup.dataset.sure; wsup.textContent = '📤 إعادة إرسال الطلب لمزود الواتساب'; } }, 5000); return; }
+      wsup.disabled = true; wsup.textContent = 'جاري…';
+      api('/api/admin/orders/wa-supplier', 'POST', { uniqueId: oidw }).then(function (r) { say(r.message || 'انضاف للطابور ✓'); setTimeout(loadOrders, 6000); wsup.textContent = 'انضاف ✓'; }).catch(function (er) { say(er.message, 1); wsup.disabled = false; delete wsup.dataset.sure; wsup.textContent = '📤 إعادة إرسال الطلب لمزود الواتساب'; });
+      return;
+    }
+    var cp = e.target.closest('[data-copy]');
+    if (cp) {
+      var v = cp.getAttribute('data-copy');
+      var lbl = cp.textContent;
+      var ok = function () { say('تم النسخ ✓'); if (cp.tagName === 'BUTTON') { cp.textContent = 'تم ✓'; setTimeout(function () { cp.textContent = lbl; }, 1400); } };
+      var fb = function () { var ta = document.createElement('textarea'); ta.value = v; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, v.length); var r = false; try { r = document.execCommand('copy'); } catch (er) {} document.body.removeChild(ta); r ? ok() : say('ما قدرت أنسخ — حدد النص يدوي', 1); };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(v).then(ok, fb); else fb();
+      return;
+    }
+    var rpo = e.target.closest('.rpo'); if (rpo) { if (rpo.disabled) return; if (!confirm('تبدّل حساب هذا الطلب بحساب متاح من المخزون؟ العميل يفتح نفس رابطه ويلقى الحساب الجديد، وبنعيد له رسالة التسليم.')) return; rpo.disabled = true; rpo.textContent = 'جاري…'; api('/api/admin/accounts/replace-order', 'POST', { link: rpo.getAttribute('data-l') }).then(function (r) { rpo.textContent = 'انستبدل ✓'; say('انستبدل ' + ((r && r.replaced) || 1) + ' حساب ✓' + (r && r.resent ? ' — وانرسلت رسالة التسليم للعميل' : (r && r.resendErr ? ' — ' + r.resendErr : ''))); }).catch(function (er) { say(er.message, 1); rpo.disabled = false; rpo.textContent = '🔁 استبدال الحساب'; }); return; } var wrs = e.target.closest('.wrs');
+    if (wrs) {
+      var ph = prompt('اكتب رقم الواتساب اللي تبي ترسل له نفس الرسالة (مثل 05xxxxxxxx):', '');
+      if (!ph || !ph.trim()) return;
+      wrs.disabled = true; wrs.textContent = 'جاري…';
+      api('/api/admin/wa/resend', 'POST', { id: wrs.getAttribute('data-wid'), phone: ph.trim() }).then(function () { say('انضافت للطابور وبتنرسل خلال ثواني ✓'); setTimeout(loadOrders, 8000); }).catch(function (er) { say(er.message, 1); wrs.disabled = false; wrs.textContent = 'إرسال لرقم ثاني'; });
+      return;
+    }
+    var sst = e.target.closest('.sst');
+    if (sst) {
+      var tr2 = sst.closest('tr.det').previousElementSibling, oid = tr2.getAttribute('data-o'), sl = sst.parentNode.querySelector('.sst-s').value;
+      if (sl === 'canceled' && !sst.dataset.sure) { sst.dataset.sure = 1; sst.textContent = 'متأكد تلغيه؟ اضغط مرة ثانية'; setTimeout(function () { delete sst.dataset.sure; sst.textContent = 'تحديث الحالة'; }, 5000); return; }
+      sst.disabled = true; sst.textContent = 'جاري…';
+      api('/api/admin/orders/salla-status', 'POST', { uniqueId: oid, slug: sl }).then(function (r) { say(r.message || 'تم ✓'); return loadOrders(); }).catch(function (er) { say(er.message, 1); sst.disabled = false; sst.textContent = 'تحديث الحالة'; });
+      return;
+    }
+    if (e.target.closest('.sst-s')) return;
+    // إرسال حساب يدوي: تكتب بيانات الحساب ← ينضاف للمخزون وينصرف لهالطلب ويوصل العميل بقالب الواتساب الرسمي
+    var ma = e.target.closest('.ma');
+    if (ma) {
+      var box = ma.closest('.row'), fm = box.nextElementSibling;
+      if (fm && fm.classList.contains('maf')) { fm.remove(); return; }
+      fm = document.createElement('div'); fm.className = 'maf'; fm.style.cssText = 'margin-top:6px;padding:8px;border:1px dashed #94a3b8;border-radius:8px';
+      var labels = ['يوزر', 'باسورد', 'ايميل', 'باسورد الايميل', ''];
+      fm.innerHTML = labels.map(function (lb) { return '<div class="row" style="gap:6px;margin-bottom:4px"><input class="mal" style="width:34%" placeholder="اسم الخانة" value="' + esc(lb) + '"><input class="mav" style="flex:1" placeholder="القيمة" dir="ltr"></div>'; }).join('') +
+        '<div class="row" style="gap:6px"><button class="sm ma-go" data-i="' + ma.getAttribute('data-i') + '">إرسال للعميل</button><span class="mu">الخانات الفاضية تنشال تلقائي</span></div>';
+      box.parentNode.insertBefore(fm, box.nextSibling);
+      return;
+    }
+    var mago = e.target.closest('.ma-go');
+    if (mago) {
+      var fm2 = mago.closest('.maf'), tr3 = mago.closest('tr.det').previousElementSibling, oid3 = tr3.getAttribute('data-o');
+      var rows = []; fm2.querySelectorAll('.row').forEach(function (rw) { var l = rw.querySelector('.mal'), v = rw.querySelector('.mav'); if (l && v && l.value.trim() && v.value.trim()) rows.push({ label: l.value.trim(), value: v.value.trim() }); });
+      if (!rows.length) { say('اكتب بيانات الحساب', 1); return; }
+      mago.disabled = true; mago.textContent = 'جاري الإرسال…';
+      api('/api/admin/orders/manual-account', 'POST', { uniqueId: oid3, itemIndex: parseInt(mago.getAttribute('data-i'), 10), rows: rows }).then(function (r) { say(r.message || 'انرسل الحساب للعميل ✓'); return loadOrders(); }).catch(function (er) { say(er.message, 1); mago.disabled = false; mago.textContent = 'إرسال للعميل'; });
+      return;
+    }
+    var rx = e.target.closest('.rx');
+    if (rx) {
+      var tr = rx.closest('tr.det').previousElementSibling, id = tr.getAttribute('data-o'), i = +rx.getAttribute('data-i');
+      var inp = rx.parentNode.querySelector('.rl'), link = inp && inp.value.trim();
+      rx.disabled = true; rx.textContent = 'جاري…';
+      api('/api/admin/orders/retry', 'POST', { uniqueId: id, itemIndex: i, link: link || undefined }).then(function (r) { say(r.message || 'انرسل للمزود ✓'); return loadOrders(); }).catch(function (er) { say(er.message, 1); rx.disabled = false; rx.textContent = 'إعادة تنفيذ تلقائي'; });
+      return;
+    }
+    if (e.target.closest('tr.det')) return;
+    var row = e.target.closest('tr.o'); if (!row) return;
+    var id2 = row.getAttribute('data-o'); openO = openO === id2 ? null : id2; drawOrders();
+  });
+  var mode = 'log';
+  function loadHook() {
+    return api('/api/admin/salla-hook-log?limit=100').then(function (d) {
+      mode = d.mode;
+      $('modeB').innerHTML = mode === 'live' ? '<span class="b ok">تنفيذ فعلي</span>' : '<span class="b p">تجربة — تسجيل فقط</span>';
+      $('modeW').innerHTML = mode === 'live'
+        ? 'المنصة الحين تنفّذ طلبات سلة عند المزود بنفسها، تصرف الحسابات، وتحوّل الطلب مكتمل. <b>تأكد إن سلة سينك موقف</b> عشان ما يتنفذ الطلب مرتين.'
+        : 'المنصة تستقبل طلبات سلة وتحللها بدون ما ترسلها للمزود (سلة سينك هو اللي ينفذ حالياً). لما توقف سلة سينك فعّل التنفيذ الفعلي من هنا.';
+      $('modeBtn').textContent = mode === 'live' ? 'رجّع لوضع التجربة' : 'فعّل التنفيذ الفعلي';
+      $('modeBtn').className = 'nf' + (mode === 'live' ? ' g' : ''); $('modeBtn').dataset.sure = '';
+      $('modeNote').textContent = '';
+      var e = d.entries || [];
+      $('hookT').innerHTML = '<tr><th>طلب سلة</th><th>الوقت</th><th>العميل</th><th>المبلغ</th><th>اللي فهمته المنصة</th><th>الحالة</th></tr>' + (e.length ? e.map(function (x) {
+        var plan = (x.plan || []).map(function (p) {
+          var w = p.hold ? '<span class="b bad">' + esc(p.hold) + '</span>' : p.accounts ? '<span class="b ok">مخزون: متوفر ' + p.accounts.available + '</span>' : (p.jobs || []).map(function (j) { return '<span class="b bl">خدمة ' + esc(j.serviceId || (j.wouldPick && j.wouldPick.serviceId) || 'تلقائي') + ' × ' + esc(j.quantity) + '</span>'; }).join(' ');
+          return '<div>' + esc(p.name) + ' ' + w + '</div>';
+        }).join('');
+        return '<tr><td><b>' + esc(x.referenceId || x.orderId) + '</b></td><td>' + t(x.receivedAt) + '</td><td>' + esc(x.customer || '—') + '</td><td>' + esc(x.total != null ? x.total + ' ر.س' : '—') + '</td><td>' + plan + (x.priceHold ? '<div class="b bad">' + esc(x.priceHold) + '</div>' : '') + '</td><td>' +
+          (x.mode === 'live' ? (x.executedAs ? '<span class="b ok">انرسل للتنفيذ</span><div class="mu">' + esc(x.executedAs) + '</div>' : '<span class="b p">' + esc(x.liveSkipped || 'ما انرسل') + '</span>') : '<span class="b">تسجيل فقط</span>') + '</td></tr>';
+      }).join('') : '<tr><td colspan="6" class="mu">ما وصل شي للحين</td></tr>');
+    });
+  }
+  var CST = { 'new': ['bl', 'بانتظار الإرسال'], sent: ['ok', 'انرسلت'], converted: ['ok', 'كمّل الطلب'], skipped: ['', 'متجاهلة'], expired: ['', 'انتهت مدتها'], 'no-phone': ['', 'بدون رقم'], 'bad-phone': ['bad', 'رقم غير صالح'], recent: ['', 'انرسل له قبل 14 يوم'] };
+  var cdef = '';
+  function loadCarts() {
+    return api('/api/admin/carts').then(function (d) {
+      var c = d.cfg; cdef = d.defaultMessage;
+      $('cEn').value = c.enabled ? '1' : '0'; $('cDelay').value = c.delayMin; $('cCap').value = c.dailyCap; $('cGap').value = c.minGapMin; $('cFrom').value = c.fromH; $('cTo').value = c.toH; $('cMax').value = c.maxAgeH; $('cMsg').value = c.message;
+      $('cartsOn').innerHTML = c.enabled ? '<span class="b ok">شغّال</span>' : '<span class="b">موقف</span>';
+      var today = d.carts.filter(function (x) { return x.sentAt && Date.now() - new Date(x.sentAt) < 864e5; }).length;
+      $('cStat').textContent = 'انرسل آخر 24 ساعة: ' + today + ' / ' + c.dailyCap;
+      $('cartT').innerHTML = '<tr><th>العميل</th><th>وصلت</th><th>السلة</th><th>المبلغ</th><th>الحالة</th><th></th></tr>' + (d.carts.length ? d.carts.map(function (x) {
+        var s = CST[x.status] || ['', x.status], wa = x.wa ? (x.wa.status === 'sent' ? ' <span class="b ok">وصلت الواتساب</span>' : x.wa.status === 'failed' ? ' <span class="b bad">' + esc(x.wa.error || 'فشل') + '</span>' : ' <span class="b p">بالطابور</span>') : '';
+        return '<tr><td>' + esc(x.name || '—') + '<div class="mu" dir="ltr" style="text-align:right">' + esc(x.phone || '') + '</div></td><td>' + t(x.receivedAt) + '</td><td>' + x.items.map(function (i) { return '<div>' + esc(i.name || ('منتج ' + i.productId)) + (i.qty > 1 ? ' × ' + i.qty : '') + '</div>'; }).join('') + '</td><td>' + esc(x.total != null ? x.total + ' ' + (x.currency === 'SAR' ? 'ر.س' : x.currency) : '—') + '</td><td><span class="b ' + s[0] + '">' + s[1] + '</span>' + wa + '</td><td>' +
+          (!x.sentAt && x.phone && x.status !== 'converted' ? '<button class="sm nf" data-cs="' + esc(x.id) + '">أرسل الحين</button> ' : '') + (x.status === 'new' ? '<button class="g sm nf" data-ck="' + esc(x.id) + '">تجاهل</button>' : '') + '</td></tr>';
+      }).join('') : '<tr><td colspan="6" class="mu">ما وصلت سلات متروكة للحين</td></tr>');
+    });
+  }
+  var TPL = null, TDEF = null;
+  function loadTpl() {
+    return api('/api/admin/wa-templates').then(function (d) {
+      TPL = d.templates; TDEF = d.defaults;
+      $('tAcc').value = TPL.accountMsg; $('tData').checked = !!TPL.accountWithData; $('tDone').value = TPL.completeMsg; $('tDoneOn').checked = !!TPL.completeEnabled; $('tAdm').checked = !!TPL.adminAlertsEnabled;
+    });
+  }
+  $('tSave').onclick = function () {
+    api('/api/admin/wa-templates', 'POST', { accountMsg: $('tAcc').value, accountWithData: $('tData').checked, completeMsg: $('tDone').value, completeEnabled: $('tDoneOn').checked, adminAlertsEnabled: $('tAdm').checked })
+      .then(function () { say('انحفظت ✓'); }).catch(function (e) { say(e.message, 1); });
+  };
+  $('tReset').onclick = function () { if (!TDEF) return; $('tAcc').value = TDEF.accountMsg; $('tDone').value = TDEF.completeMsg; say('رجعت النصوص الافتراضية — اضغط حفظ'); };
+
+  var PRODS = [];
+  function loadManual() {
+    if (PRODS.length) return Promise.resolve();
+    return api('/api/admin/products').then(function (d) {
+      PRODS = (d.products || []).filter(function (p) { return p.status !== 'hidden'; });
+      $('mPL').innerHTML = PRODS.map(function (p) { return '<option value="' + esc(p.id + ' — ' + p.name) + '">'; }).join('');
+    });
+  }
+  function curProd() { var v = $('mP').value, id = v.split(' — ')[0].trim(); return PRODS.filter(function (p) { return String(p.id) === id; })[0] || null; }
+  $('mP').addEventListener('change', function () {
+    var p = curProd();
+    $('mOpts').innerHTML = !p ? '' : (p.options || []).map(function (o, i) {
+      var inp = (o.values || []).length ? '<select data-oi="' + i + '"><option value="">— اختر —</option>' + o.values.map(function (v) { return '<option>' + esc(v.name) + '</option>'; }).join('') + '</select>'
+        : '<input data-oi="' + i + '"' + (/واتس|جوال|رقم/.test(o.name) ? ' dir="ltr"' : '') + '>';
+      return '<div style="margin-top:6px"><span class="lb">' + esc(o.name) + (o.required ? ' *' : '') + '</span>' + inp + '</div>';
+    }).join('') + (p.mode === 'none' ? '<div class="warn" style="margin-top:8px">هالمنتج ما له ربط بمزود ولا مخزون — بيتسجل الطلب كتنفيذ يدوي.</div>' : p.mode === 'accounts' ? '<div class="mu" style="margin-top:6px">مخزون الحسابات: متوفر ' + esc(p.accounts ? p.accounts.available : 0) + '</div>' : '');
+  });
+  var MCART = [];
+  function mItem() {
+    var p = curProd(); if (!p) { say('اختر المنتج من القائمة', 1); return null; }
+    var opts = [], miss = '';
+    Array.prototype.forEach.call(document.querySelectorAll('#mOpts [data-oi]'), function (el) {
+      var o = p.options[+el.getAttribute('data-oi')], v = el.value.trim(), ph = /واتس|جوال|رقم التواصل/.test(o.name);
+      if (!v && ph) v = $('mPh').value.trim();
+      if (!v && o.required && !ph && !miss) miss = o.name;
+      if (v || (ph && o.required)) opts.push({ name: o.name, value: v, type: o.type, choice: el.tagName === 'SELECT', ph: ph && !v });
+    });
+    if (miss) { say('عبّ خانة: ' + miss, 1); return null; }
+    return { productId: p.id, name: p.name, qty: $('mQ').value || 1, options: opts };
+  }
+  function mDraw() {
+    $('mCart').innerHTML = MCART.map(function (it, i) {
+      return '<div style="display:flex;gap:8px;align-items:center;padding:6px 10px;border:1px solid rgba(127,127,127,.3);border-radius:8px;margin-top:6px"><b style="flex:1">' + esc(it.name) + ' × ' + esc(String(it.qty)) + '</b><span class="mu" style="font-size:12px">' + esc(it.options.filter(function (o) { return o.value; }).map(function (o) { return o.value; }).join(' · ').slice(0, 70)) + '</span><button class="g sm" type="button" data-rm="' + i + '">حذف</button></div>';
+    }).join('');
+    $('mGo').textContent = MCART.length ? 'نفّذ الطلب (' + MCART.length + ' منتج)' : 'نفّذ الطلب';
+  }
+  $('mCart').addEventListener('click', function (e) { var x = e.target.closest('[data-rm]'); if (!x) return; MCART.splice(+x.getAttribute('data-rm'), 1); mDraw(); });
+  $('mAdd').onclick = function () {
+    if (MCART.length >= 10) return say('الحد 10 منتجات بالطلب الواحد', 1);
+    var it = mItem(); if (!it) return;
+    MCART.push(it); $('mP').value = ''; $('mOpts').innerHTML = ''; $('mQ').value = '1'; mDraw(); say('انضاف للطلب ✓ اختر المنتج اللي بعده');
+  };
+  $('mGo').onclick = function () {
+    var items = MCART.slice();
+    if ($('mP').value.trim() || !items.length) { var it = mItem(); if (!it) return; items.push(it); }
+    var phv = $('mPh').value.trim(), needPh = false;
+    items.forEach(function (x) { x.options.forEach(function (o) { if (o.ph) { if (phv) o.value = phv; else needPh = true; } }); });
+    if (needPh) return say('اكتب جوال العميل (واتساب)', 1);
+    items = items.map(function (x) { return { productId: x.productId, name: x.name, qty: x.qty, options: x.options.filter(function (o) { return o.value; }).map(function (o) { return { name: o.name, value: o.value, type: o.type, choice: o.choice }; }) }; });
+    var b = this; b.disabled = true; $('mRes').textContent = 'جاري التنفيذ…';
+    api('/api/admin/orders/manual', 'POST', { items: items, phone: $('mPh').value, customerName: $('mN').value, amount: $('mA').value, note: $('mNote').value })
+      .then(function (r) {
+        var ok = (r.results || []).filter(function (x) { return x.providerOrderId; }).length, bad = (r.results || []).filter(function (x) { return x.error; });
+        $('mRes').textContent = 'رقم الطلب ' + r.uniqueId + ' — ' + (ok ? 'انرسل ' + ok + ' ✓ ' : '') + (bad.length ? 'يحتاج تدخل: ' + bad.map(function (x) { return x.error; }).join(' · ') : '');
+        say('انشأ الطلب ✓ تلقاه في تبويب الطلبات'); MCART = []; mDraw(); $('mP').value = ''; $('mOpts').innerHTML = '';
+      }).catch(function (e) { $('mRes').textContent = ''; say(e.message, 1); }).then(function () { b.disabled = false; });
+  };
+
+  $('bulkR').onclick = function () {
+    var b = this, jobs = [];
+    ORD.forEach(function (o) {
+      if (oStatus(o).status !== 'manual') return;
+      (o.cartSummary || []).forEach(function (e, ci) {
+        var base = String(e.name || '').split(' [')[0];
+        var mine = (o.providerResults || []).filter(function (r) { var l = String(r.item || '').split(' ← ')[0]; return l === e.name || l.indexOf(base) === 0 || (o.cartSummary || []).length === 1; });
+        if (!mine.length || mine.every(function (r) { return !r.providerOrderId; })) jobs.push({ uniqueId: o.uniqueId, itemIndex: ci });
+      });
+    });
+    if (!jobs.length) return say('ما فيه طلبات يدوية تحتاج إعادة');
+    if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'متأكد؟ ' + jobs.length + ' عنصر'; setTimeout(function () { delete b.dataset.sure; b.textContent = 'إعادة تنفيذ كل الطلبات اليدوية'; }, 5000); return; }
+    delete b.dataset.sure; b.disabled = true;
+    var ok = 0, fail = [], i = 0;
+    (function next() {
+      if (i >= jobs.length) { b.disabled = false; b.textContent = 'إعادة تنفيذ كل الطلبات اليدوية'; say('انرسل ' + ok + ' من ' + jobs.length + (fail.length ? ' — ما نفع: ' + fail.slice(0, 3).join(' · ') : ''), fail.length && !ok); return loadOrders(); }
+      var j = jobs[i++]; b.textContent = 'جاري ' + i + '/' + jobs.length;
+      api('/api/admin/orders/retry', 'POST', j).then(function () { ok++; }).catch(function (e) { fail.push(j.uniqueId + ': ' + e.message); }).then(next);
+    })();
+  };
+  $('csvB').onclick = function () {
+    var q = function (v) { v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+    var rows = [['رقم الطلب', 'رقم رمز', 'رقم سلة', 'الوقت', 'العميل', 'الجوال', 'الإيميل', 'الخدمات', 'المبلغ', 'التكلفة', 'الكوبون', 'الخصم', 'رسوم الدفع', 'صافي الربح', 'الحالة', 'أرقام المزود']];
+    ORD.forEach(function (o) {
+      rows.push([o.uniqueId, o.rmzOrderId, o.sallaReference || o.sallaOrderId, o.paidAt ? new Date(o.paidAt).toLocaleString('en-GB', { timeZone: 'Asia/Riyadh' }) : '', o.customerName, o.customerPhone, o.customerEmail,
+        (o.cartSummary || []).map(function (e) { return e.name; }).join(' + ') || o.services, o.amountSar, o.costSar, o.couponCode, o.discountSar, o.feeSar, o.netSar, oStatus(o).statusAr, (o.providerResults || []).map(function (r) { return r.providerOrderId || ''; }).filter(Boolean).join(' ')]);
+    });
+    var blob = new Blob(['﻿' + rows.map(function (r) { return r.map(q).join(','); }).join('\n')], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'fasterfollow-orders-' + new Date().toISOString().slice(0, 10) + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+  };
+
+  /* ═════════ أتمتة الإيميل ═════════ */
+  var ED = null, eDay = '', eMetric = 'sent', eOpen = {}, eTestTo = '';
+  try { eTestTo = localStorage.getItem('ffEmTest') || ''; } catch (e) {}
+  var EORDER = ['cart', 'welcome', 'reorder', 'winback', 'vip', 'review'];
+  function n0(x) { return Number(x || 0).toLocaleString('en-US'); }
+  function pc(a, b) { return b ? (Math.round(a / b * 1000) / 10) + '٪' : '0٪'; }
+  function dLab(k) { var d = new Date(k + 'T12:00:00Z'); return d.toLocaleDateString('ar-SA-u-nu-latn', { weekday: 'short', day: 'numeric', month: 'numeric' }); }
+  function fT(k) { return (ED && ED.settings.flows[k] && ED.settings.flows[k].title) || k; }
+  function loadEmail(day) {
+    if (day != null) eDay = day;
+    return api('/api/admin/email-auto?days=14' + (eDay ? '&report=' + eDay : '')).then(function (j) { ED = j; eDay = j.report.day; renderEmail(); });
+  }
+  function renderEmail() {
+    var st = ED.settings, r = ED.report, s = ED.series || [];
+    var on = EORDER.filter(function (k) { return st.flows[k].enabled; }).length;
+    $('eStatus').innerHTML = st.safety.pausedAt ? '<span class="b bad">متوقف تلقائياً</span>' : on ? '<span class="b ok">شغّال (' + on + '/6)</span>' : '<span class="b">موقف</span>';
+    $('ePaused').innerHTML = st.safety.pausedAt ? '<div class="warn"><b>الإرسال متوقف تلقائياً لحماية سمعة الإيميل.</b><br>' + esc(st.safety.reason || '') + '<div class="row" style="margin-top:6px"><button class="r sm nf" id="eResume">استئناف الإرسال</button></div></div>' : '';
+    var ig = ED.ingested || {};
+    $('eConn').textContent = 'الربط مع المتجر: ' + n0(ig.orders) + ' طلب و' + n0(ig.carts) + ' سلة متروكة وصلت — آخر طلب ' + t(ig.lastOrder) + ' · آخر سلة ' + t(ig.lastCart) + ' · الإرسال التسويقي اليوم ' + n0(ED.sentToday) + ' من ' + n0(ED.dailyLimit) + ' (الحد يزيد تدريجياً)';
+    // اختيار اليوم
+    $('eDay').innerHTML = s.slice().reverse().map(function (x) { return '<option value="' + x.day + '"' + (x.day === eDay ? ' selected' : '') + '>' + esc(dLab(x.day)) + '</option>'; }).join('');
+    $('eDayNote').textContent = r.isToday ? 'اليوم — يتحدث مباشرة' : '';
+    Array.prototype.forEach.call($('eMet').querySelectorAll('button'), function (b) { b.className = (b.getAttribute('data-m') === eMetric ? '' : 'g ') + 'sm nf'; });
+    var mx = Math.max.apply(null, [1].concat(s.map(function (x) { return x[eMetric] || 0; })));
+    $('eChart').innerHTML = s.map(function (x) { return '<button type="button" data-d="' + x.day + '" class="' + (x.day === eDay ? 'on' : '') + '" title="' + esc(dLab(x.day)) + ': ' + n0(x[eMetric]) + '"><i>' + (x[eMetric] ? n0(x[eMetric]) : '') + '</i><span style="height:' + Math.max(2, (x[eMetric] || 0) / mx * 88) + '%"></span></button>'; }).join('');
+    $('eChartD').innerHTML = s.map(function (x) { return '<i>' + Number(x.day.slice(8)) + '</i>'; }).join('');
+    var T = r.totals;
+    $('eKpi').innerHTML = [['انرسل', n0(T.sent)], ['فتح', (T.openRate * 100).toFixed(1) + '٪'], ['ضغط', (T.clickRate * 100).toFixed(1) + '٪'], ['طلبات من الإيميل', n0(r.attributed.orders)], ['مبيعات من الإيميل', n0(r.attributed.revenue) + ' ر.س'], ['سلات رجعت', r.store.cartsRecovered + ' / ' + r.store.carts]]
+      .map(function (x) { return '<div><small>' + x[0] + '</small><b>' + x[1] + '</b></div>'; }).join('');
+    $('eIns').innerHTML = (r.insights || []).map(function (i) { return '<div class="ins ' + i.level + '">' + esc(i.text) + '</div>'; }).join('');
+    $('eFlowT').innerHTML = '<tr><th>المسار</th><th>دخل</th><th>انرسل</th><th>فشل</th><th>فتح</th><th>ضغط</th><th>طلبات</th><th>مبيعات</th></tr>' + EORDER.map(function (k) {
+      var f = r.flows[k] || {}; return '<tr><td><b>' + esc(fT(k)) + '</b></td><td>' + n0(f.enrolled) + '</td><td>' + n0(f.sent) + '</td><td' + (f.failed ? ' style="color:var(--bad)"' : '') + '>' + n0(f.failed) + '</td><td>' + pc(f.opens, f.sent) + '</td><td>' + pc(f.clicks, f.sent) + '</td><td>' + n0(f.orders) + '</td><td>' + n0(f.revenue) + '</td></tr>';
+    }).join('');
+    var H = r.health;
+    $('eBoxes').innerHTML = '<div class="it"><b>المتجر</b><div class="f">طلبات وصلت: ' + n0(r.store.orders) + ' (' + n0(r.store.revenue) + ' ر.س)</div><div class="f">عملاء جدد: ' + n0(r.store.newCustomers) + '</div><div class="f">سلات متروكة: ' + n0(r.store.carts) + ' (' + n0(r.store.cartsValue) + ' ر.س)</div><div class="f">ينتظرون رسائل الحين: ' + n0(r.waiting) + '</div></div>' +
+      '<div class="it"><b>صحة الإيميل (كل الإرسال)</b><div class="f">انرسل: ' + n0(H.sent) + '</div><div class="f">ارتداد: ' + H.bounces + ' (' + (H.bounceRate * 100).toFixed(2) + '٪)</div><div class="f">شكاوى: ' + H.complaints + ' (' + (H.complaintRate * 100).toFixed(3) + '٪)</div><div class="f">إلغاء اشتراك: ' + H.unsubscribes + ' (' + (H.unsubRate * 100).toFixed(2) + '٪)</div></div>' +
+      '<div class="it"><b>خرجوا من المسارات</b>' + ((r.exits || []).map(function (e) { return '<div class="f">' + esc(e.reason) + ': ' + e.n + '</div>'; }).join('') || '<div class="f mu">—</div>') + '</div>';
+    $('eTop5').innerHTML = (r.topSubjects || []).length ? '<h2 style="font-size:13.5px;margin-top:10px">أداء الرسائل</h2>' + r.topSubjects.map(function (x) { return '<div class="it"><span class="mu">' + esc(fT(x.flow)) + ' · </span>' + esc(x.subject) + '<div class="f">' + n0(x.sent) + ' انرسل · فتح ' + pc(x.opens, x.sent) + ' · ضغط ' + pc(x.clicks, x.sent) + (x.orders ? ' · 🛒 ' + x.orders + ' (' + n0(x.revenue) + ' ر.س)' : '') + '</div></div>'; }).join('') : '';
+    if ((r.errors || []).length) $('eTop5').innerHTML += '<h2 style="font-size:13.5px;margin-top:10px;color:var(--bad)">أخطاء اليوم</h2>' + r.errors.map(function (e) { return '<div class="f" style="color:var(--bad)">' + esc(e.message) + ' ×' + e.n + '</div>'; }).join('');
+    // المسارات
+    $('eFlows').innerHTML = EORDER.map(function (k) {
+      var f = st.flows[k], x = ED.flows[k] || { sent: 0, opens: 0, clicks: 0, orders: 0, revenue: 0 };
+      var steps = eOpen[k] ? f.steps.map(function (sp, i) {
+        return '<div class="stp" data-f="' + k + '" data-i="' + i + '"><div class="row"><b class="nf">الرسالة ' + (i + 1) + (sp.marketing ? '' : ' · خدمية') + '</b><span class="nf mu">بعد (ساعات)</span><input class="sD nf" style="width:90px" inputmode="numeric" value="' + esc(sp.delayHours) + '"></div>' +
+          '<span class="lb" style="margin-top:6px">العنوان</span><input class="sS" value="' + esc(sp.subject) + '"><span class="lb" style="margin-top:6px">النص المختصر بعد العنوان</span><input class="sP" value="' + esc(sp.preview) + '"><span class="lb" style="margin-top:6px">نص الرسالة (HTML)</span><textarea class="sB">' + esc(sp.body) + '</textarea>' +
+          '<div class="pv">' + sp.body + '</div>' +
+          '<div class="row" style="margin-top:8px"><button class="sm nf sv">حفظ</button><button class="g sm nf rs">النص الأصلي</button><input class="sT" dir="ltr" placeholder="إيميل التجربة" value="' + esc(eTestTo) + '"><button class="g sm nf ts">إرسال تجربة</button></div></div>';
+      }).join('') + '<p class="mu">المتغيرات: {{first_name}} {{order_id}} {{platform_name}} {{platform_link}} {{cart_link}} {{cart_items}} {{cart_coupon}} {{welcome_coupon}} {{winback_coupon}} {{track_link}} {{store_link}} {{platform_tip}} {{reorder_subject}} {{reorder_text}}</p>' : '';
+      return '<div class="fl"><div class="row"><div style="flex:1 1 260px"><b>' + esc(f.title) + '</b> ' + (f.enabled ? '<span class="b ok">شغّال</span>' : '<span class="b">موقف</span>') + '<div class="mu">' + esc(f.description) + '</div></div>' +
+        '<button class="g sm nf" data-op="' + k + '">' + (eOpen[k] ? 'إخفاء الرسائل' : 'الرسائل (' + f.steps.length + ')') + '</button><button class="sm nf ' + (f.enabled ? 'g' : '') + '" data-tg="' + k + '">' + (f.enabled ? 'إيقاف' : 'تشغيل') + '</button></div>' +
+        '<div class="st" style="margin-top:6px"><span>ينتظر <b>' + n0(ED.active[k]) + '</b></span><span>انرسل (30 يوم) <b>' + n0(x.sent) + '</b></span><span>فتح <b>' + pc(x.opens, x.sent) + '</b></span><span>ضغط <b>' + pc(x.clicks, x.sent) + '</b></span><span>طلبات <b>' + n0(x.orders) + '</b></span><span>مبيعات <b>' + n0(x.revenue) + ' ر.س</b></span></div>' + steps + '</div>';
+    }).join('');
+    // الإعدادات العامة
+    if (!$('eGen').dataset.dirty) {
+      var G = [['gFrom', 'اسم المرسل', st.fromName], ['gReply', 'الرد على', st.replyTo, 1], ['gWeek', 'أقصى إيميلات تسويق للعميل بالأسبوع', st.weeklyCap], ['gCC', 'كود السلة المتروكة', st.coupons.cart, 1], ['gCD', 'نسبة كود السلة ٪', st.discounts.cart], ['gWC', 'كود الترحيب', st.coupons.welcome, 1], ['gWD', 'نسبة كود الترحيب ٪', st.discounts.welcome], ['gBC', 'كود الاسترجاع', st.coupons.winback, 1], ['gBD', 'نسبة كود الاسترجاع ٪', st.discounts.winback], ['gLeg', 'عملاء قدامى يدخلون الاسترجاع باليوم', st.legacyDaily], ['gVip', 'حد كبار العملاء (ريال)', st.vipThreshold], ['gMax', 'أقصى إرسال تسويقي باليوم (بعد التسخين)', st.warmup.maxDaily]];
+      $('eGen').innerHTML = G.map(function (g) { return '<div><span class="lb">' + g[1] + '</span><input id="' + g[0] + '"' + (g[3] ? ' dir="ltr"' : '') + ' value="' + esc(g[2]) + '"></div>'; }).join('');
+    }
+    $('eRecent').innerHTML = (ED.recent || []).map(function (x) {
+      var stt = x.status === 'sent' ? (x.orderId ? '<span class="b ok">🛒 ' + n0(Math.round(x.revenue || 0)) + ' ر.س</span>' : x.clickedAt ? '<span class="b bl">ضغط</span>' : x.openedAt ? '<span class="b p">فتح</span>' : '<span class="b">انرسل</span>') : '<span class="b bad">فشل</span>';
+      return '<div class="it"><div style="float:left">' + stt + '</div><b>' + esc(x.subject) + '</b><div class="f" dir="ltr" style="text-align:right">' + esc(x.email) + '</div><div class="mu">' + esc(fT(x.flow)) + ' · ' + t(x.sentAt) + '</div></div>';
+    }).join('') || '<div class="mu">ما انرسل شي للحين</div>';
+    $('eLog').innerHTML = (ED.log || []).map(function (l) { return '<div class="f" style="padding:5px 0;border-bottom:1px solid var(--line);' + (l.level === 'error' ? 'color:var(--bad)' : l.level === 'warn' ? 'color:var(--p)' : '') + '">' + esc(l.message) + ' <span class="mu">· ' + t(l.createdAt) + '</span></div>'; }).join('') || '<div class="mu">ما فيه أحداث</div>';
+  }
+  function ePost(body, ok) { return api('/api/admin/email-auto', 'POST', body).then(function () { say(ok || 'انحفظ ✓'); return loadEmail(); }).catch(function (e) { say(e.message, 1); }); }
+  $('eOnAll').onclick = function () { ePost({ action: 'enableAll', enabled: true }, 'اشتغلت كل المسارات ✓'); };
+  $('eOffAll').onclick = function () { ePost({ action: 'enableAll', enabled: false }, 'توقفت كل المسارات'); };
+  $('eRun').onclick = function () { var b = this; b.disabled = true; ePost({ action: 'runNow' }, 'اشتغل المحرك ✓').then(function () { b.disabled = false; }); };
+  $('eReload').onclick = function () { loadEmail().then(function () { say('تحدث ✓'); }).catch(function (e) { say(e.message, 1); }); };
+  $('eDay').onchange = function () { loadEmail(this.value).catch(function (e) { say(e.message, 1); }); };
+  $('eChart').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) loadEmail(b.getAttribute('data-d')).catch(function (er) { say(er.message, 1); }); });
+  $('eMet').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b && ED) { eMetric = b.getAttribute('data-m'); renderEmail(); } });
+  $('ePaused').addEventListener('click', function (e) { if (e.target.id === 'eResume') ePost({ action: 'resume' }, 'رجع الإرسال ✓'); });
+  $('eGen').addEventListener('input', function () { this.dataset.dirty = '1'; });
+  $('eGenSave').onclick = function () {
+    var v = function (id) { return $(id).value.trim(); };
+    api('/api/admin/email-auto', 'POST', { action: 'saveGeneral', general: { fromName: v('gFrom'), replyTo: v('gReply'), weeklyCap: v('gWeek'), legacyDaily: v('gLeg'), vipThreshold: v('gVip'), maxDaily: v('gMax'), coupons: { cart: v('gCC'), welcome: v('gWC'), winback: v('gBC') }, discounts: { cart: v('gCD'), welcome: v('gWD'), winback: v('gBD') } } })
+      .then(function () { delete $('eGen').dataset.dirty; say('انحفظت الإعدادات ✓'); return loadEmail(); }).catch(function (e) { say(e.message, 1); });
+  };
+  $('eFlows').addEventListener('input', function (e) {
+    if (e.target.classList.contains('sB')) e.target.closest('.stp').querySelector('.pv').innerHTML = e.target.value;
+    if (e.target.classList.contains('sT')) { eTestTo = e.target.value.trim(); try { localStorage.setItem('ffEmTest', eTestTo); } catch (er) {} }
+  });
+  $('eFlows').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.hasAttribute('data-op')) { var k = b.getAttribute('data-op'); eOpen[k] = !eOpen[k]; renderEmail(); return; }
+    if (b.hasAttribute('data-tg')) { var f = b.getAttribute('data-tg'), en = !ED.settings.flows[f].enabled; ePost({ action: 'toggle', flow: f, enabled: en }, en ? 'اشتغل المسار ✓' : 'توقف المسار'); return; }
+    var box = b.closest('.stp'); if (!box) return;
+    var fl = box.getAttribute('data-f'), i = Number(box.getAttribute('data-i'));
+    if (b.classList.contains('sv')) ePost({ action: 'saveStep', flow: fl, step: i, subject: box.querySelector('.sS').value, preview: box.querySelector('.sP').value, body: box.querySelector('.sB').value, delayHours: Number(box.querySelector('.sD').value) });
+    else if (b.classList.contains('rs')) ePost({ action: 'resetStep', flow: fl, step: i }, 'رجع النص الأصلي');
+    else if (b.classList.contains('ts')) { var to = box.querySelector('.sT').value.trim(); if (!to) return say('اكتب إيميل التجربة', 1); b.disabled = true; api('/api/admin/email-auto', 'POST', { action: 'test', flow: fl, step: i, to: to }).then(function () { say('انرسلت التجربة ✓ (احفظ قبل لو عدلت النص)'); }).catch(function (er) { say(er.message, 1); }).then(function () { b.disabled = false; }); }
+  });
+  var RT = { claim: 'صديق أخذ الكود', reward: 'مكافأة', redeem: 'صرف رصيد', join: 'داعي جديد' };
+  function loadRef() {
+    return api('/api/admin/referrals').then(function (j) {
+      var st = j.settings, S = j.stats;
+      $('rStatus').innerHTML = st.enabled ? '<span class="b ok">شغّال</span>' : '<span class="b">موقف</span>';
+      $('rKpi').innerHTML = [['ملفات داعين', S.profiles], ['انضموا من الصفحة', S.joined], ['أصدقاء أخذوا الكود', S.claims], ['أصدقاء طلبوا', S.rewarded], ['مبيعات الأصدقاء', n0(S.friendsSales) + ' ر.س'], ['رصيد انصرف / متبقي', n0(S.redeemed) + ' / ' + S.outstanding]]
+        .map(function (x) { return '<div><small>' + x[0] + '</small><b>' + x[1] + '</b></div>'; }).join('');
+      $('rEn').value = st.enabled ? '1' : '0'; $('rCoupon').value = st.coupon; $('rPct').value = st.discountPct; $('rRew').value = st.reward; $('rMin').value = st.minOrder; $('rMax').value = st.maxFriends;
+      $('rTop').innerHTML = '<tr><th>الداعي</th><th>سجّلوا</th><th>طلبوا</th><th>الرصيد</th><th></th></tr>' + (j.top.length ? j.top.map(function (p) { return '<tr><td>' + esc(p.name || '—') + '<br><small class="mu" style="direction:ltr">' + esc(p.phone || '') + '</small></td><td>' + p.friends + '</td><td>' + p.rewarded + '</td><td>' + p.balance + '</td><td><a href="' + esc(p.wallet) + '" target="_blank">محفظته</a></td></tr>'; }).join('') : '<tr><td colspan="5" class="mu">لسا ما فيه</td></tr>');
+      $('rLog').innerHTML = j.log.length ? j.log.map(function (l) { return '<div style="padding:6px 0;border-bottom:1px solid #eee;font-size:13px"><b>' + esc(RT[l.type] || l.type) + '</b> · ' + esc(l.code) + (l.amount != null ? ' · ' + l.amount + ' ر.س' : '') + (l.item ? ' · ' + esc(l.item) : '') + (l.order ? ' · طلب ' + esc(l.order) : '') + ' <span class="mu">' + t(l.at) + '</span></div>'; }).join('') : '<p class="mu">لسا ما فيه حركات</p>';
+    });
+  }
+  $('rSave').onclick = function () {
+    api('/api/admin/referrals', 'POST', { settings: { enabled: $('rEn').value === '1', coupon: $('rCoupon').value, discountPct: $('rPct').value, reward: $('rRew').value, minOrder: $('rMin').value, maxFriends: $('rMax').value } })
+      .then(function () { say('انحفظت ✓'); return loadRef(); }).catch(function (e) { say(e.message, 1); });
+  };
+  $('rReload').onclick = function () { loadRef().catch(function (e) { say(e.message, 1); }); };
+  function loadFees() {
+    return api('/api/admin/pay-fees').then(function (d) { var f = (d && d.fees) || {}; if (!f.salla || !f.rmz) return; $('fsP').value = f.salla.pct; $('fsF').value = f.salla.fixed; $('frP').value = f.rmz.pct; $('frF').value = f.rmz.fixed; });
+  }
+  $('feeSave').onclick = function () {
+    var b = this; b.disabled = true;
+    api('/api/admin/pay-fees', 'POST', { salla: { pct: $('fsP').value, fixed: $('fsF').value }, rmz: { pct: $('frP').value, fixed: $('frF').value } })
+      .then(function () { say('تم حفظ الرسوم وإعادة حساب الصافي'); return loadOrders(); })
+      .catch(function (e) { say(e.message, 1); }).then(function () { b.disabled = false; });
+  };
+  var GIFTS = null;
+  function loadGifts() { return api('/api/admin/trials').then(function (d) { GIFTS = d || {}; drawGifts(); }); }
+  function drawGifts() {
+    var d = GIFTS || {}, st = d.settings || {};
+    $('gOn').checked = !!st.enabled; $('gCap').value = st.dailyCap != null ? st.dailyCap : '';
+    $('gStatus').innerHTML = st.enabled ? '<span class="b ok">مفعّلة</span>' : '<span class="b bad">متوقفة</span>';
+    var rows = d.rows || [], q = ($('gq').value || '').trim().toLowerCase();
+    var conv = rows.filter(function (r) { return r.bought && r.bought.count > 0; });
+    var rev = conv.reduce(function (a, r) { return a + (Number(r.bought.totalSar) || 0); }, 0);
+    var cost = rows.reduce(function (a, r) { return a + (r.order && r.order.costSar != null ? Number(r.order.costSar) || 0 : 0); }, 0);
+    $('gKpi').innerHTML = '<div><small>كل الهدايا</small><b>' + (d.total || 0) + '</b></div>' +
+      '<div><small>اليوم</small><b>' + (d.today || 0) + '</b> <span class="mu">من ' + (st.dailyCap != null ? st.dailyCap : '—') + '</span></div>' +
+      '<div><small>اشتروا بعد الهدية</small><b>' + conv.length + '</b> <span class="mu">' + (rows.length ? Math.round(conv.length / rows.length * 1000) / 10 + '%' : '') + '</span></div>' +
+      '<div><small>مبيعاتهم بعد الهدية</small><b>' + esc(sar(rev)) + '</b></div>' +
+      '<div><small>تكلفة الهدايا</small><b>' + esc(sar(cost)) + '</b></div>';
+    if (q) rows = rows.filter(function (r) { return JSON.stringify([r.email, r.customerId, r.link, r.uniqueId]).toLowerCase().indexOf(q) >= 0; });
+    $('gT').innerHTML = '<tr><th>الوقت</th><th>العميل</th><th>الهدية</th><th>الرابط</th><th>حالة الطلب</th><th>اشترى بعدها</th></tr>' + (rows.length ? rows.map(function (r) {
+      var o = r.order, f = o ? oStatus(o) : null;
+      return '<tr><td>' + t(r.at) + '</td><td>' + esc(r.email || '—') + (r.customerId ? '<div class="mu">عميل سلة #' + esc(r.customerId) + '</div>' : '') + '</td>' +
+        '<td>' + esc(r.label || r.svc || '—') + '<div class="mu">' + esc(r.uniqueId || '') + '</div></td>' +
+        '<td>' + (r.link ? '<a href="' + esc(r.link) + '" target="_blank" rel="noopener" dir="ltr">' + esc(String(r.link).replace(/^https?:\/\/(www\.)?/, '').slice(0, 40)) + '</a>' : '—') + '</td>' +
+        '<td>' + (f ? '<span class="b ' + (FB[f.status] || '') + '">' + esc(f.statusAr) + '</span>' + (o.costSar != null ? '<div class="mu">التكلفة ' + esc(sar(o.costSar)) + '</div>' : '') : '<span class="mu">ما انحفظ الطلب</span>') + '</td>' +
+        '<td>' + (r.bought && r.bought.count ? '<b style="color:var(--ok)">' + r.bought.count + ' طلب — ' + esc(sar(r.bought.totalSar)) + '</b>' : '<span class="mu">لا</span>') + '</td></tr>';
+    }).join('') : '<tr><td colspan="6" class="mu">ما فيه هدايا مطابقة</td></tr>');
+  }
+  $('gReload').onclick = function () { loadGifts().catch(function (e) { say(e.message, 1); }); };
+  $('gq').addEventListener('input', drawGifts);
+  $('gSave').onclick = function () {
+    var b = this; b.disabled = true;
+    api('/api/admin/trials/settings', 'POST', { enabled: $('gOn').checked, dailyCap: parseInt($('gCap').value, 10) })
+      .then(function () { say('تم حفظ إعدادات الهدية'); return loadGifts(); })
+      .catch(function (e) { say(e.message, 1); }).then(function () { b.disabled = false; });
+  };
+  var LOAD = { orders: loadOrders, salla: loadHook, carts: loadCarts, tools: loadTpl, manual: loadManual, email: function () { return loadEmail(); }, ref: loadRef, gifts: loadGifts }, cur = 'orders';
+  $('tabs').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return; cur = b.getAttribute('data-t');
+    Array.prototype.forEach.call(this.children, function (x) { x.classList.toggle('on', x === b); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-p]'), function (p) { p.hidden = p.getAttribute('data-p') !== cur; });
+    try { sessionStorage.setItem('ffAutoTab', cur); } catch (er) {}
+    LOAD[cur]().catch(function (er) { say(er.message, 1); });
+  });
+  $('costB').onclick = function () { var b = this; b.disabled = true; syncCosts(false).then(function () { b.disabled = false; }); };
+$('runF').onclick = function () { var b = this; b.disabled = true; api('/api/admin/fulfillment/run', 'POST', {}).then(loadOrders).then(function () { say('انفحصت الطلبات ✓'); }).catch(function (e) { say(e.message, 1); }).then(function () { b.disabled = false; }); };
+  $('modeBtn').onclick = function () {
+    var b = this, to = mode === 'live' ? 'log' : 'live';
+    if (to === 'live' && !b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'متأكد؟ سلة سينك لازم يكون موقف'; $('modeNote').textContent = 'اضغط مرة ثانية للتأكيد'; return; }
+    api('/api/admin/salla-hook/mode', 'POST', { mode: to }).then(function () { say(to === 'live' ? 'تفعّل التنفيذ الفعلي ✓' : 'رجع وضع التجربة'); return loadHook(); }).catch(function (e) { say(e.message, 1); });
+  };
+  $('cSave').onclick = function () {
+    api('/api/admin/carts/cfg', 'POST', { enabled: $('cEn').value === '1', delayMin: $('cDelay').value, dailyCap: $('cCap').value, minGapMin: $('cGap').value, fromH: $('cFrom').value, toH: $('cTo').value, maxAgeH: $('cMax').value, message: $('cMsg').value })
+      .then(function () { say('انحفظت ✓'); return loadCarts(); }).catch(function (e) { say(e.message, 1); });
+  };
+  $('cReset').onclick = function () { $('cMsg').value = cdef; };
+  $('cartT').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var id = b.getAttribute('data-cs') || b.getAttribute('data-ck'), act = b.hasAttribute('data-cs') ? 'send' : 'skip';
+    b.disabled = true;
+    api('/api/admin/carts/action', 'POST', { id: id, action: act }).then(function () { say(act === 'send' ? 'انضافت للإرسال ✓' : 'تم'); return loadCarts(); }).catch(function (er) { say(er.message, 1); b.disabled = false; });
+  });
+  function start() {
+    $('login').hidden = true; $('app').hidden = false;
+    var tab = 'orders'; try { tab = sessionStorage.getItem('ffAutoTab') || 'orders'; } catch (e) {}
+    var btn = document.querySelector('#tabs [data-t="' + tab + '"]') || document.querySelector('#tabs button');
+    btn.click();
+  }
+  $('go').onclick = function () { pw = $('pw').value.trim(); if (!pw) return; api('/api/admin/salla-hook-log?limit=1').then(function () { try { sessionStorage.setItem('ffpw', pw); if ($('rem').checked) localStorage.setItem('ffpw', pw); else localStorage.removeItem('ffpw'); } catch (e) {} start(); }).catch(function (e) { say(e.message, 1); }); };
+  $('pw').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('go').click(); });
+  if (pw) api('/api/admin/salla-hook-log?limit=1').then(start).catch(function () { $('login').hidden = false; });
+  var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
+  if (standalone) $('rem').checked = true;
+  var dp = null, ib = $('instB');
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); dp = e; ib.style.display = 'inline-block'; });
+  if (!standalone && /iphone|ipad|ipod/i.test(navigator.userAgent)) ib.style.display = 'inline-block';
+  ib.onclick = function () { if (dp) { dp.prompt(); dp.userChoice.then(function () { dp = null; ib.style.display = 'none'; }); } else say('من سفاري: اضغط زر المشاركة ⬆️ ثم "إضافة إلى الشاشة الرئيسية"'); };
+  window.addEventListener('appinstalled', function () { ib.style.display = 'none'; });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/automation-sw.js', { scope: '/automation' }).catch(function () {});
+  var lastV = Date.now();
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && !$('app').hidden && Date.now() - lastV > 60000) { lastV = Date.now(); var on = document.querySelector('#tabs button.on'); if (on && on.getAttribute('data-t') === 'orders') loadOrders().catch(function () {}); } });
+})();
+</script>
+</body>
+</html>
