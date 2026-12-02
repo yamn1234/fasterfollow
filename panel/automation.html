@@ -82,6 +82,7 @@ td.ck,th.ck{width:30px;text-align:center}td.ck input,th.ck input{width:18px;heig
         <p class="mu" style="margin-top:0">النظام يسأل المزود كل 10 دقايق. لما تكتمل كل خدمات الطلب يصير "مكتمل"، وإذا كان طلب سلة يتحوّل "مكتمل" في سلة تلقائياً. إذا المزود رجّع ملغي أو جزئي يوصلك إيميل.</p>
         <div class="row" style="margin-bottom:8px"><input id="oq" placeholder="ابحث برقم الطلب، رقم رمز، رقم سلة، الجوال، الإيميل، اليوزر أو الرابط"><select id="of" class="nf" style="width:auto"><option value="">كل الحالات</option><option value="completed">مكتمل</option><option value="processing">جاري التنفيذ</option><option value="manual">تنفيذ يدوي</option><option value="attention">يحتاج مراجعة</option><option value="canceled">ملغي</option></select></div>
         <div class="row" style="margin:0 0 8px"><span class="mu">اضغط على أي طلب يفتح تفاصيله كاملة.</span><button class="g sm nf" id="bulkR">إعادة تنفيذ كل الطلبات اليدوية</button><button class="g sm nf" id="costB">تحديث التكاليف</button><button class="g sm nf" id="csvB">تصدير CSV</button></div>
+        <div class="row" style="margin:0 0 6px;gap:6px;align-items:center"><span class="mu nf">ملخص الأرباح لـ</span><select id="pPer" class="nf" style="width:auto"><option value="">الطلبات المعروضة (آخر 500)</option><option value="today">اليوم</option><option value="yday">أمس</option><option value="7">آخر 7 أيام</option><option value="30">آخر 30 يوم</option><option value="month">هذا الشهر</option><option value="all">كل الفترة</option></select></div>
         <div class="em-k" id="ordSum"></div>
 <p class="mu" style="margin:0 0 8px">التكلفة = اللي خصمه المزود فعلياً للطلب (الدولار × 3.75). صافي الربح = المبلغ المدفوع (بعد كود الخصم) − تكلفة المزود − رسوم الدفع. يطلع الصافي لما تنعرف تكلفة كل عناصر الطلب.</p>
 <div class="row" style="margin:0 0 8px;align-items:center;gap:6px;flex-wrap:wrap"><span class="mu">رسوم سلة</span><input type="number" step="0.01" min="0" id="fsP" style="width:70px">%<span class="mu">+</span><input type="number" step="0.01" min="0" id="fsF" style="width:70px">ر.س<span class="mu" style="margin-inline-start:12px">رسوم رمز</span><input type="number" step="0.01" min="0" id="frP" style="width:70px">%<span class="mu">+</span><input type="number" step="0.01" min="0" id="frF" style="width:70px">ر.س<button class="g sm nf" id="feeSave">حفظ الرسوم</button></div>
@@ -349,6 +350,30 @@ function amtCell(o) {
   if (o.couponCode || o.discountSar > 0) s += '<div class="mu">' + (o.couponCode ? 'كود ' + esc(o.couponCode) : 'خصم') + (o.discountSar > 0 ? ' (−' + esc(sar(o.discountSar)) + ')' : '') + '</div>';
   return s;
 }
+function perRange(v) {
+  var H = 3 * 3600000, now = Date.now(), d0 = Math.floor((now + H) / 86400000) * 86400000 - H; // منتصف ليل الرياض
+  if (v === 'today') return [d0, now + 60000];
+  if (v === 'yday') return [d0 - 86400000, d0];
+  if (v === '7' || v === '30') return [now - (+v) * 86400000, now + 60000];
+  if (v === 'month') { var r = new Date(now + H); return [Date.UTC(r.getUTCFullYear(), r.getUTCMonth(), 1) - H, now + 60000]; }
+  return [0, now + 60000];
+}
+function loadStats() {
+  var v = $('pPer').value; if (!v) { drawOrders(); return Promise.resolve(); }
+  var rg = perRange(v);
+  $('ordSum').innerHTML = '<div><small>جاري الحساب…</small><b>…</b></div>';
+  return api('/api/admin/orders/stats?from=' + encodeURIComponent(new Date(rg[0]).toISOString()) + '&to=' + encodeURIComponent(new Date(rg[1]).toISOString())).then(function (s) {
+    $('ordSum').innerHTML = '<div><small>كل الطلبات بالفترة</small><b>' + s.orders + '</b> <span class="mu">' + esc(sar(s.sales)) + '</span></div>' +
+      '<div><small>محسوبة التكلفة</small><b>' + s.counted + '</b> <span class="mu">' + esc(sar(s.amount)) + '</span></div>' +
+      '<div><small>تكلفة المزودين</small><b>' + esc(sar(s.cost)) + '</b></div>' +
+      '<div><small>رسوم الدفع (سلة/رمز)</small><b>' + esc(sar(s.fee)) + '</b></div>' +
+      '<div><small>صافي الربح</small><b style="color:var(--' + (s.net < 0 ? 'bad' : 'ok') + ')" dir="ltr">' + esc(sar(s.net)) + '</b></div>' +
+      '<div><small>هامش الربح</small><b>' + (s.amount > 0 ? Math.round(s.net / s.amount * 1000) / 10 + '%' : '—') + '</b></div>' +
+      '<div><small>بدون تكلفة معروفة (ما دخلت بالحساب)</small><b>' + s.unknown + '</b> <span class="mu">' + esc(sar(s.unknownSales)) + '</span></div>' +
+      '<div><small>مستبعدة (ملغي/جزئي عند المزود)</small><b>' + s.excluded + '</b></div>' +
+      (v === 'all' && s.oldest ? '<div><small>أقدم طلب محفوظ</small><b style="font-size:13px">' + esc(t(s.oldest)) + '</b></div>' : '');
+  }).catch(function (e) { say(e.message, 1); });
+}
 function drawSum(all) {
   var n = 0, amt = 0, cost = 0, net = 0, ex = 0, fee = 0;
   all.forEach(function (o) { if (o.netSar == null) return; if (badItem(o)) { ex++; return; } n++; amt += Number(o.amountSar) || 0; cost += Number(o.costSar) || 0; fee += Number(o.feeSar) || 0; }); net = amt - cost - fee;
@@ -372,7 +397,7 @@ function drawOrders() {
       if (!q) return true;
       return JSON.stringify([o.uniqueId, o.rmzOrderId, o.sallaOrderId, o.sallaReference, o.customerPhone, o.customerEmail, o.customerName, o.cartSummary, o.services, (o.providerResults || []).map(function (r) { return r.providerOrderId; })]).toLowerCase().indexOf(q) >= 0;
     });
-var all = list; list = list.slice(0, 150); drawSum(all);
+var all = list; list = list.slice(0, 150); if (!$('pPer').value) drawSum(all);
     $('ordT').innerHTML = '<tr><th class="ck"><input type="checkbox" id="selAll" title="تحديد الكل"></th><th>الطلب</th><th>الوقت</th><th>الخدمات</th><th>المبلغ</th><th>التكلفة والرسوم</th><th>صافي الربح</th><th>الحالة</th></tr>' + (list.length ? list.map(function (o) {
       var f = oStatus(o);
       var names = (o.cartSummary || []).map(function (e) { return esc(e.name || ''); }).join('<br>') || esc(o.services || '');
@@ -383,9 +408,10 @@ var all = list; list = list.slice(0, 150); drawSum(all);
   }
   function loadOrders() {
     loadFees().catch(function () {});
-    return api('/api/admin/orders').then(function (list) { ORD = list || []; drawOrders(); if (!costAuto && ORD.some(function (o) { return o.costState === 'pending' || o.costState === 'partial'; })) { costAuto = true; syncCosts(true); } });
+    return api('/api/admin/orders').then(function (list) { ORD = list || []; drawOrders(); if ($('pPer').value) loadStats(); if (!costAuto && ORD.some(function (o) { return o.costState === 'pending' || o.costState === 'partial'; })) { costAuto = true; syncCosts(true); } });
   }
   $('oq').addEventListener('input', drawOrders);
+  $('pPer').addEventListener('change', function () { loadStats(); });
   $('of').addEventListener('change', drawOrders);
   $('ordT').addEventListener('click', function (e) {
     if (e.target.id === 'selAll') { var on = e.target.checked; VIS.forEach(function (i) { if (on) SEL[i] = 1; else delete SEL[i]; }); drawOrders(); return; }
