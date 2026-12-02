@@ -212,7 +212,7 @@ td.ck,th.ck{width:30px;text-align:center}td.ck input,th.ck input{width:18px;heig
         <h2>مراجعة الأسعار وهامش الربح <button class="g sm nf" id="prRun">راجع الحين</button></h2>
         <p class="mu" style="margin-top:0">كل 6 ساعات النظام يجيب أسعار المزودين الحالية ويحسب لكل باقة: سعر البيع − تكلفة المزود − رسوم الدفع = الصافي والهامش. لو صار فيه خسارة أو تغيّر سعر مزود أو انحذفت خدمة يوصلك واتساب وإيميل.</p>
         <div id="prSum"></div>
-        <div class="row" style="margin:8px 0"><input id="prQ" placeholder="ابحث باسم المنتج أو رقم الخدمة"><select id="prF" class="nf" style="width:auto"><option value="">كل المنتجات</option><option value="bad">خسارة أو هامش ضعيف</option><option value="loss">خسارة بس</option><option value="chg">تغيّر سعر المزود</option><option value="brk">خدمة محذوفة / مشكلة</option><option value="lim">خارج حدود المزود</option></select></div>
+        <div class="row" style="margin:8px 0"><input id="prQ" placeholder="ابحث باسم المنتج أو رقم الخدمة"><select id="prF" class="nf" style="width:auto"><option value="">كل المنتجات</option><option value="bad">خسارة أو هامش ضعيف</option><option value="loss">خسارة بس</option><option value="chg">تغيّر سعر المزود</option><option value="brk">خدمة محذوفة / مشكلة</option><option value="lim">خارج حدود المزود</option><option value="mis">مربوط على منصة ثانية</option></select></div>
         <div id="prList"></div>
       </div>
       <div class="c"><h2>سجل تغيّر أسعار المزودين</h2><div class="tw"><table id="prHist"></table></div></div>
@@ -799,19 +799,20 @@ var all = list; list = list.slice(0, 150); if (!$('pPer').value) drawSum(all);
     if (s.weak) ins.push('<div class="ins warn">🟡 ' + s.weak + ' باقة هامشها أقل من ' + d.warnMargin + '%</div>');
     if ((d.changes || []).length) ins.push('<div class="ins warn">💱 تغيّر سعر ' + d.changes.length + ' خدمة عند المزود من آخر مراجعة</div>');
     if ((d.missing || []).length) ins.push('<div class="ins bad">⛔ خدمات انحذفت عند المزود: ' + d.missing.map(function (m) { return esc(m.provider) + ' #' + esc(m.service); }).join('، ') + '</div>');
+    if (s.mismatch) ins.push('<div class="ins bad">🚨 ' + s.mismatch + ' منتج مربوط على خدمة منصة ثانية (مثلاً تيك توك على خدمة انستقرام)</div>');
     if (s.limits) ins.push('<div class="ins warn">📏 ' + s.limits + ' باقة كميتها خارج حدود المزود</div>');
-    if (!s.loss && !s.weak && !(d.missing || []).length) ins.push('<div class="ins good">✅ كل الباقات هامشها سليم</div>');
+    if (!s.loss && !s.weak && !s.mismatch && !(d.missing || []).length) ins.push('<div class="ins good">✅ كل الباقات هامشها سليم</div>');
     $('prSum').innerHTML = ins.join('');
     var q = ($('prQ').value || '').trim().toLowerCase(), f = $('prF').value;
     var rows = (d.rows || []).filter(function (r) {
       if (q) { var hay = (r.name + ' ' + r.id + ' ' + r.packages.map(function (p) { return (p.parts || []).map(function (x) { return x.service; }).join(' '); }).join(' ')).toLowerCase(); if (hay.indexOf(q) < 0) return false; }
-      if (f === 'bad') return r.loss || r.weak; if (f === 'loss') return r.loss; if (f === 'chg') return r.changed; if (f === 'brk') return r.broken; if (f === 'lim') return r.limits; return true;
+      if (f === 'bad') return r.loss || r.weak; if (f === 'loss') return r.loss; if (f === 'chg') return r.changed; if (f === 'brk') return r.broken; if (f === 'lim') return r.limits; if (f === 'mis') return r.mismatch; return true;
     });
     $('prList').innerHTML = rows.length ? rows.map(function (r) {
-      var head = '<b>' + esc(r.name) + '</b> ' + (r.minMargin != null ? '<span class="b ' + mCls(r.minMargin) + '">أقل هامش ' + r.minMargin + '%</span>' : '<span class="b">تكلفة غير معروفة</span>') + (r.loss ? ' <span class="b bad">' + r.loss + ' بخسارة</span>' : '') + (r.changed ? ' <span class="b p">💱 تغيّر سعر</span>' : '') + (r.broken ? ' <span class="b bad">مشكلة بالخدمة</span>' : '') + (r.limits ? ' <span class="b p">خارج حد المزود</span>' : '') + (r.status && r.status !== 'sale' ? ' <span class="b">' + esc(stAr(r.status)) + '</span>' : '');
+      var head = '<b>' + esc(r.name) + '</b> ' + (r.minMargin != null ? '<span class="b ' + mCls(r.minMargin) + '">أقل هامش ' + r.minMargin + '%</span>' : '<span class="b">تكلفة غير معروفة</span>') + (r.loss ? ' <span class="b bad">' + r.loss + ' بخسارة</span>' : '') + (r.mismatch ? ' <span class="b bad">🚨 خدمة منصة ثانية</span>' : '') + (r.changed ? ' <span class="b p">💱 تغيّر سعر</span>' : '') + (r.broken ? ' <span class="b bad">مشكلة بالخدمة</span>' : '') + (r.limits ? ' <span class="b p">خارج حد المزود</span>' : '') + (r.status && r.status !== 'sale' ? ' <span class="b">' + esc(stAr(r.status)) + '</span>' : '');
       var tb = '<div class="tw"><table><tr><th>الباقة</th><th>السعر</th><th>التكلفة</th><th>الرسوم</th><th>الصافي</th><th>الهامش</th><th>الخدمة عند المزود</th></tr>' + r.packages.map(function (p) {
         var sv = (p.parts || []).map(function (x) {
-          return esc((x.provider || '') + ' #' + x.service) + (x.rate != null ? ' <span class="mu">' + x.rate + (x.cur === 'SAR' ? ' ر.س' : '$') + '/1000 × ' + x.qty + (x.prevRate !== undefined ? ' (كان ' + x.prevRate + ')' : '') + '</span>' : '') + (x.note ? ' <span class="b bad">' + esc(x.note) + '</span>' : '') + (x.overMax ? ' <span class="b bad">فوق حد المزود ' + x.overMax + '</span>' : '') + (x.underMin ? ' <span class="b bad">أقل من حد المزود ' + x.underMin + '</span>' : '');
+          return esc((x.provider || '') + ' #' + x.service) + (x.rate != null ? ' <span class="mu">' + x.rate + (x.cur === 'SAR' ? ' ر.س' : '$') + '/1000 × ' + x.qty + (x.prevRate !== undefined ? ' (كان ' + x.prevRate + ')' : '') + '</span>' : '') + (x.note ? ' <span class="b bad">' + esc(x.note) + '</span>' : '') + (x.mismatch ? ' <span class="b bad">منصة مختلفة: ' + esc(x.mismatch) + '</span>' : '') + (x.overMax ? ' <span class="b bad">فوق حد المزود ' + x.overMax + '</span>' : '') + (x.underMin ? ' <span class="b bad">أقل من حد المزود ' + x.underMin + '</span>' : '');
         }).join('<br>') || (p.hold ? '<span class="mu">' + esc(p.hold) + '</span>' : '');
         return '<tr><td>' + esc(p.label) + '</td><td>' + p.price + '</td><td>' + (p.costSar != null ? p.costSar : '—') + '</td><td>' + (p.feeSar != null ? p.feeSar : '—') + '</td><td>' + (p.netSar != null ? p.netSar : '—') + '</td><td>' + (p.margin != null ? '<span class="b ' + mCls(p.margin) + '">' + p.margin + '%</span>' : '—') + '</td><td>' + sv + '</td></tr>';
       }).join('') + '</table></div>';
