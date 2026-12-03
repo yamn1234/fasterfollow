@@ -257,6 +257,32 @@ td.ck,th.ck{width:30px;text-align:center}td.ck input,th.ck input{width:18px;heig
   var FB = { completed: 'ok', attention: 'bad', manual: 'p', processing: 'bl', canceled: 'bad' };
 
   var ORD = [], openO = null, SEL = {}, VIS = [];
+  function reExecJobs(o) {
+    var jobs = [], rs = o.providerResults || [], cs = o.cartSummary || [];
+    rs.forEach(function (r, i) { var ps = r.providerStatus; if (r.providerOrderId && /^\d+$/.test(String(r.providerOrderId)) && ps && /cancel|partial|refund/i.test(String(ps.status || ''))) jobs.push({ k: 'resend', b: { uniqueId: o.uniqueId, index: i } }); });
+    cs.forEach(function (e, ci) {
+      var base = String(e.name || '').split(' [')[0];
+      var mine = rs.filter(function (r) { var l = String(r.item || '').split(' ← ')[0]; return l === e.name || l.indexOf(base) === 0 || cs.length === 1; });
+      if (e.hold || !mine.length || mine.some(function (r) { return !r.providerOrderId; })) jobs.push({ k: 'retry', b: { uniqueId: o.uniqueId, itemIndex: ci } });
+    });
+    return jobs;
+  }
+  function runReExec(o, btn, label, jobs) {
+    jobs = jobs || reExecJobs(o);
+    if (!jobs.length) { say('ما فيه خدمة ملغية أو ما انرسلت بهالطلب', 1); return; }
+    if (!btn.dataset.sure) { btn.dataset.sure = '1'; btn.textContent = 'متأكد؟ ' + jobs.length + (jobs.length > 1 ? ' خدمات' : ' خدمة'); setTimeout(function () { if (btn.dataset.sure) { delete btn.dataset.sure; btn.textContent = label; } }, 5000); return; }
+    delete btn.dataset.sure; btn.disabled = true;
+    var ok = 0, fail = [], i = 0, was = oStatus(o).status;
+    (function next() {
+      if (i >= jobs.length) {
+        var fin = function () { btn.disabled = false; btn.textContent = label; say(ok ? 'انرسل ' + ok + ' من ' + jobs.length + ' للمزود ✓' + (fail.length ? ' — ما نفع: ' + fail.slice(0, 2).join(' · ') : '') : 'ما انرسل شي: ' + fail.slice(0, 2).join(' · '), !ok); return loadOrders(); };
+        if (ok && (was === 'attention' || was === 'canceled')) return api('/api/admin/orders/bulk-status', 'POST', { ids: [o.uniqueId], slug: 'in_progress' }).catch(function () {}).then(fin);
+        return fin();
+      }
+      var j = jobs[i++]; if (jobs.length > 1) btn.textContent = 'جاري ' + i + '/' + jobs.length; else btn.textContent = 'جاري…';
+      api('/api/admin/orders/' + j.k, 'POST', j.b).then(function () { ok++; }).catch(function (e) { fail.push(e.message); }).then(next);
+    })();
+  }
   function oStatus(o) {
     var f = o.fulfillment, rs = o.providerResults || [];
     if (f) return f;
@@ -305,7 +331,7 @@ td.ck,th.ck{width:30px;text-align:center}td.ck input,th.ck input{width:18px;heig
         (r.costSar != null ? ' <span class="b">التكلفة: ' + esc(sar(r.costSar)) + '</span>' : '') +
 (ps && ps.startCount != null ? ' <span class="b">البدء: ' + esc(Number(ps.startCount).toLocaleString('en-US')) + '</span>' : '') +
         (r.link ? '<div class="f"><b>الرابط المرسل:</b> ' + esc(r.link) + '</div>' : '') +
-        (r.error ? '<div class="f" style="color:var(--bad)"><b>السبب:</b> ' + esc(r.error) + '</div>' : '') + '</div></div>';
+        (r.error ? '<div class="f" style="color:var(--bad)"><b>السبب:</b> ' + esc(r.error) + '</div>' : '') + (r.providerOrderId && /^\d+$/.test(String(r.providerOrderId)) && ps && /cancel|partial|refund/i.test(String(ps.status || '')) ? '<div class="row" style="margin-top:6px"><button type="button" class="sm nf rsd" data-i="' + i + '">🔁 إعادة إرسال للمزود' + (/partial/i.test(String(ps.status)) && ps.remains ? ' (الباقي ' + esc(ps.remains) + ')' : '') + '</button></div>' : '') + '</div></div>';
     }).join('');
     var f = oStatus(o);
     var KIND = { 'admin-arab': 'أدمن المتابعين العرب', 'adm': 'أدمن المتابعين العرب', 'admin-snap-score': 'أدمن السكور', 'score': 'أدمن السكور', 'snap-guide': 'العميل (ملف الدليل)', 'guide': 'العميل (ملف الدليل)', 'admin-guide-miss': 'تنبيه للأدمن', 'accounts': 'العميل (بيانات الحساب)', 'acc': 'العميل (بيانات الحساب)', 'complete': 'العميل (اكتمل الطلب)', 'admin-need': 'تنبيه للأدمن (يحتاج تدخل)', 'provider-arab': 'مزود المتابعين العرب', 'prov': 'مزود المتابعين العرب' };
@@ -411,7 +437,7 @@ var all = list; list = list.slice(0, 150); if (!$('pPer').value) drawSum(all);
     $('ordT').innerHTML = '<tr><th class="ck"><input type="checkbox" id="selAll" title="تحديد الكل"></th><th>الطلب</th><th>الوقت</th><th>الخدمات</th><th>المبلغ</th><th>التكلفة والرسوم</th><th>صافي الربح</th><th>الحالة</th></tr>' + (list.length ? list.map(function (o) {
       var f = oStatus(o);
       var names = (o.cartSummary || []).map(function (e) { return esc(e.name || ''); }).join('<br>') || esc(o.services || '');
-      var row = '<tr class="o" data-o="' + esc(o.uniqueId) + '"><td class="ck"><input type="checkbox" class="oc"' + (SEL[o.uniqueId] ? ' checked' : '') + '></td><td data-l="id"><b>' + esc(o.uniqueId) + '</b>' + (o.rmzOrderId ? '<div class="mu">رمز #' + esc(o.rmzOrderId) + '</div>' : '') + (o.sallaOrderId ? '<div class="mu">سلة ' + esc(o.sallaReference || o.sallaOrderId) + '</div>' : '') + '</td><td data-l="tm">' + t(o.paidAt) + '</td><td data-l="sv">' + names + '</td><td data-l="am">' + amtCell(o) + '</td><td data-l="cs">' + costCell(o) + feeTxt(o) + '</td><td data-l="nt">' + netCell(o) + '</td><td data-l="st"><span class="b ' + (FB[f.status] || '') + '">' + esc(f.statusAr) + '</span></td></tr>';
+      var row = '<tr class="o" data-o="' + esc(o.uniqueId) + '"><td class="ck"><input type="checkbox" class="oc"' + (SEL[o.uniqueId] ? ' checked' : '') + '></td><td data-l="id"><b>' + esc(o.uniqueId) + '</b>' + (o.rmzOrderId ? '<div class="mu">رمز #' + esc(o.rmzOrderId) + '</div>' : '') + (o.sallaOrderId ? '<div class="mu">سلة ' + esc(o.sallaReference || o.sallaOrderId) + '</div>' : '') + '</td><td data-l="tm">' + t(o.paidAt) + '</td><td data-l="sv">' + names + '</td><td data-l="am">' + amtCell(o) + '</td><td data-l="cs">' + costCell(o) + feeTxt(o) + '</td><td data-l="nt">' + netCell(o) + '</td><td data-l="st"><span class="b ' + (FB[f.status] || '') + '">' + esc(f.statusAr) + '</span>' + ((f.status === 'attention' || f.status === 'canceled') && reExecJobs(o).length ? '<div style="margin-top:6px"><button type="button" class="sm nf rex" data-o="' + esc(o.uniqueId) + '">🔁 إعادة تنفيذ</button></div>' : '') + '</td></tr>';
       return row + (openO === o.uniqueId ? '<tr class="det"><td colspan="8">' + detail(o) + '</td></tr>' : '');
     }).join('') : '<tr><td colspan="8" class="mu">ما فيه طلبات مطابقة</td></tr>');
     VIS = list.map(function (o) { return o.uniqueId; }); drawBulk();
@@ -483,6 +509,10 @@ var all = list; list = list.slice(0, 150); if (!$('pPer').value) drawSum(all);
       api('/api/admin/orders/manual-account', 'POST', { uniqueId: oid3, itemIndex: parseInt(mago.getAttribute('data-i'), 10), rows: rows }).then(function (r) { say(r.message || 'انرسل الحساب للعميل ✓'); return loadOrders(); }).catch(function (er) { say(er.message, 1); mago.disabled = false; mago.textContent = 'إرسال للعميل'; });
       return;
     }
+    var rex = e.target.closest('.rex');
+    if (rex) { e.stopPropagation(); var oo = ORD.find(function (x) { return x.uniqueId === rex.getAttribute('data-o'); }); if (oo) runReExec(oo, rex, '🔁 إعادة تنفيذ'); return; }
+    var rsd = e.target.closest('.rsd');
+    if (rsd) { var trd = rsd.closest('tr.det').previousElementSibling, od = ORD.find(function (x) { return x.uniqueId === trd.getAttribute('data-o'); }); if (od) runReExec(od, rsd, rsd.textContent, [{ k: 'resend', b: { uniqueId: od.uniqueId, index: +rsd.getAttribute('data-i') } }]); return; }
     var rx = e.target.closest('.rx');
     if (rx) {
       var tr = rx.closest('tr.det').previousElementSibling, id = tr.getAttribute('data-o'), i = +rx.getAttribute('data-i');
