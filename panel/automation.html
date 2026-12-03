@@ -23,6 +23,7 @@ button{background:var(--p);color:#1b1206;border:0;border-radius:10px;padding:8px
 button.g{background:#2a3040;color:var(--tx)}button.r{background:#3a1d1d;color:var(--bad)}button.sm{padding:5px 10px;font-size:12.5px}button[disabled]{opacity:.6;cursor:wait}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 140px}.row>.nf{flex:0 0 auto}.mu{color:var(--mu);font-size:12.5px}
 .b{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;background:#2a3040;white-space:nowrap}.b.ok{background:#12301f;color:var(--ok)}.b.bad{background:#3a1d1d;color:var(--bad)}.b.p{background:#3a2c0f;color:var(--p)}.b.bl{background:#132a45;color:var(--bl)}
+#oChips>.och{flex:0 0 auto;width:auto;min-width:0}.och{border:1px solid #2a3040;background:transparent;color:inherit;border-radius:99px;padding:5px 12px;font-size:12.5px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}.och b{font-weight:700}.och.on{border-color:var(--bl);background:#132a45;color:var(--bl)}.och.bad b{color:var(--bad)}.och.p b{color:var(--p)}.och.ok b{color:var(--ok)}
 .tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12.5px}td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}th{color:var(--mu);font-weight:600;white-space:nowrap}
 .tabs{display:flex;gap:6px;margin:10px 0 12px;flex-wrap:wrap}.tabs button{background:#2a3040;color:var(--tx)}.tabs button.on{background:var(--p);color:#1b1206}
 #msg{position:fixed;bottom:16px;left:16px;right:16px;max-width:560px;margin:auto;padding:12px 14px;border-radius:12px;background:#12301f;color:#d1fae5;display:none;z-index:9}#msg.e{background:#3a1d1d;color:#fecaca}
@@ -81,6 +82,7 @@ td.ck,th.ck{width:30px;text-align:center}td.ck input,th.ck input{width:18px;heig
         <h2>تحويل الطلب لمكتمل تلقائياً <button class="g sm nf" id="runF">فحص الآن</button></h2>
         <p class="mu" style="margin-top:0">النظام يسأل المزود كل 10 دقايق. لما تكتمل كل خدمات الطلب يصير "مكتمل"، وإذا كان طلب سلة يتحوّل "مكتمل" في سلة تلقائياً. إذا المزود رجّع ملغي أو جزئي يوصلك إيميل.</p>
         <div class="row" style="margin-bottom:8px"><input id="oq" placeholder="ابحث برقم الطلب، رقم رمز، رقم سلة، الجوال، الإيميل، اليوزر أو الرابط"><select id="of" class="nf" style="width:auto"><option value="">كل الحالات</option><option value="completed">مكتمل</option><option value="processing">جاري التنفيذ</option><option value="manual">تنفيذ يدوي</option><option value="attention">يحتاج مراجعة</option><option value="canceled">ملغي</option></select></div>
+        <div id="oChips" class="row" style="gap:6px;flex-wrap:wrap;margin:0 0 8px"></div>
         <div class="row" style="margin:0 0 8px"><span class="mu">اضغط على أي طلب يفتح تفاصيله كاملة.</span><button class="g sm nf" id="bulkR">إعادة تنفيذ كل الطلبات اليدوية</button><button class="g sm nf" id="costB">تحديث التكاليف</button><button class="g sm nf" id="csvB">تصدير CSV</button></div>
         <div class="row" style="margin:0 0 6px;gap:6px;align-items:center"><span class="mu nf">ملخص الأرباح لـ</span><select id="pPer" class="nf" style="width:auto"><option value="">الطلبات المعروضة (آخر 500)</option><option value="today">اليوم</option><option value="yday">أمس</option><option value="7">آخر 7 أيام</option><option value="30">آخر 30 يوم</option><option value="month">هذا الشهر</option><option value="all">كل الفترة</option></select></div>
         <div class="em-k" id="ordSum"></div>
@@ -428,10 +430,12 @@ function syncCosts(quiet) {
 }
 function drawOrders() {
     var q = ($('oq').value || '').trim().toLowerCase(), fs = $('of').value;
+    var qm = function (o) { return !q || JSON.stringify([o.uniqueId, o.rmzOrderId, o.sallaOrderId, o.sallaReference, o.customerPhone, o.customerEmail, o.customerName, o.cartSummary, o.services, (o.providerResults || []).map(function (r) { return r.providerOrderId; })]).toLowerCase().indexOf(q) >= 0; };
+    var cnt = { '': 0 }; ORD.forEach(function (o) { if (!qm(o)) return; var k = oStatus(o).status; cnt[k] = (cnt[k] || 0) + 1; cnt['']++; });
+    $('oChips').innerHTML = [['', 'الكل', ''], ['attention', 'يحتاج مراجعة', 'bad'], ['canceled', 'ملغي', 'bad'], ['manual', 'تنفيذ يدوي', 'p'], ['processing', 'جاري التنفيذ', ''], ['completed', 'مكتمل', 'ok']].map(function (x) { return '<button type="button" class="och ' + x[2] + (fs === x[0] ? ' on' : '') + '" data-s="' + x[0] + '">' + x[1] + ' <b>' + (cnt[x[0]] || 0) + '</b></button>'; }).join('');
     var list = ORD.filter(function (o) {
       if (fs && oStatus(o).status !== fs) return false;
-      if (!q) return true;
-      return JSON.stringify([o.uniqueId, o.rmzOrderId, o.sallaOrderId, o.sallaReference, o.customerPhone, o.customerEmail, o.customerName, o.cartSummary, o.services, (o.providerResults || []).map(function (r) { return r.providerOrderId; })]).toLowerCase().indexOf(q) >= 0;
+      return qm(o);
     });
 var all = list; list = list.slice(0, 150); if (!$('pPer').value) drawSum(all);
     $('ordT').innerHTML = '<tr><th class="ck"><input type="checkbox" id="selAll" title="تحديد الكل"></th><th>الطلب</th><th>الوقت</th><th>الخدمات</th><th>المبلغ</th><th>التكلفة والرسوم</th><th>صافي الربح</th><th>الحالة</th></tr>' + (list.length ? list.map(function (o) {
@@ -449,6 +453,7 @@ var all = list; list = list.slice(0, 150); if (!$('pPer').value) drawSum(all);
   $('oq').addEventListener('input', drawOrders);
   $('pPer').addEventListener('change', function () { loadStats(); });
   $('of').addEventListener('change', drawOrders);
+  $('oChips').addEventListener('click', function (e) { var c = e.target.closest('.och'); if (!c) return; $('of').value = c.getAttribute('data-s'); openO = null; drawOrders(); });
   $('ordT').addEventListener('click', function (e) {
     if (e.target.id === 'selAll') { var on = e.target.checked; VIS.forEach(function (i) { if (on) SEL[i] = 1; else delete SEL[i]; }); drawOrders(); return; }
     var oc = e.target.closest('.oc, td.ck');
