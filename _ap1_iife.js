@@ -32,7 +32,7 @@
       try{var fs=d.getElementById('faSheet');if(fs)fs.style.setProperty('display','none','important');}catch(e){}
       try{w.salla.api.cart.status().then(function(r){
         var u=r&&r.data&&r.data.next_step&&r.data.next_step.url;
-        if(u&&!navigating){navigating=true;clearInterval(iv2);w.location.href=u;}
+        if(u&&!navigating){navigating=true;clearInterval(iv2);if(!/has_apple_pay/.test(u))u+=(u.indexOf('?')>-1?'&':'?')+'has_apple_pay=true';w.location.href=u;}
       }).catch(function(){});}catch(e){}
       if(tries>24)clearInterval(iv2);
     },300);
