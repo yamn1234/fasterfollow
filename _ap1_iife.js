@@ -1,3 +1,29 @@
+/* ff warm-up — on a product page, establish the Salla cart/checkout session as
+   soon as the Salla SDK is ready, so a direct (cold) entry behaves like warm
+   in-store navigation. Without this, a cold entry can fire the guest-checkout
+   POST before Salla has a valid session, and Salla answers "حقول غير صالحة".
+   Read-only touch of the cart session; no item is added, nothing is cleared,
+   currency is left as-is. LIVE for everyone. */
+(function(w,d){try{
+  var p=location.pathname;
+  if(!/p\d{3,}/.test(p)) return;              // product pages only (…/pNNN…)
+  var warmed=false, until=Date.now()+25000;
+  function warm(){
+    if(warmed) return true;
+    try{
+      if(!(w.salla && salla.api && salla.api.cart && typeof salla.api.cart.getCurrentCartId==='function')) return false;
+      warmed=true;
+      salla.api.cart.getCurrentCartId().then(function(id){
+        try{ if(id && salla.api.cart.status) salla.api.cart.status(id,true,true).catch(function(){}); }catch(e){}
+      }).catch(function(){});
+      return true;
+    }catch(e){ return false; }
+  }
+  if(!warm()){
+    var iv=setInterval(function(){ if(warm()||Date.now()>until) clearInterval(iv); },500);
+  }
+}catch(e){}})(window,document);
+
 /* ff guest-checkout — on the Salla guest checkout page:
    (1) auto-fill the guest contact form (first/last name + store phone) and click "المتابعة كضيف", so the shopper never fills it;
    (2) pre-select Apple Pay for Apple-capable devices so its button is ready for a single tap.
