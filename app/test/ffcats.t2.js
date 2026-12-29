@@ -134,7 +134,7 @@
     (D.head||D.documentElement).appendChild(st);
   }
   function card(p){
-    var pr=p.out?'نفذت الكمية':'<small>يبدأ من</small>'+money(p.onSale&&p.sale?p.sale:p.price);
+    var pv=p.onSale&&p.sale?p.sale:p.price; var pr=p.out?'نفذت الكمية':(pv>0?'<small>يبدأ من</small>'+money(pv):'<small>اختر الباقة المناسبة</small>');
     return '<a class="ffcx-card'+(p.out?' out':'')+'" href="/-/p'+p.id+'"><div class="im">'+(p.img?'<img loading="lazy" decoding="async" src="'+esc(rz(p.img,420))+'" alt="">':'')+(p.promo&&!p.out?'<span class="bd">'+esc(p.promo)+'</span>':'')+'</div><div class="tx"><b>'+esc(p.name)+'</b>'+(p.rating?'<span class="rt">'+svg(I.star)+(+p.rating).toFixed(1)+(p.count?' ('+p.count+')':'')+'</span>':'')+'<span class="pr">'+pr+'</span></div></a>';
   }
   function base(){ return location.pathname; }
@@ -147,7 +147,7 @@
     }
     if(rest.length){
       h+='<div class="ffcx-h"><b>تصفّح الأقسام</b><small>'+rest.length+' أقسام</small></div><div class="ffcx-grid">';
-      rest.forEach(function(x){ h+='<a class="ffcx-tile" href="'+base()+'?t='+x.g.k+'"><span class="ffcx-ic">'+svg(I[x.g.k])+'</span><span class="n">'+x.ps.length+'</span><span><b>'+x.g.t+'</b><br><small>'+x.g.s+'</small></span><span class="ft">'+(x.min?'يبدأ من '+money(x.min):'<span></span>')+svg(I.chev)+'</span></a>'; });
+      rest.forEach(function(x){ h+='<a class="ffcx-tile" href="'+base()+'?t='+x.g.k+'"><span class="ffcx-ic">'+svg(I[x.g.k])+'</span><span class="n">'+x.ps.length+'</span><span><b>'+x.g.t+'</b><br><small>'+x.g.s+'</small></span><span class="ft"><span>'+(x.min?'يبدأ من '+money(x.min):'تصفّح')+'</span>'+svg(I.chev)+'</span></a>'; });
       h+='</div>';
     }
     var all=[]; gs.forEach(function(x){ all=all.concat(x.ps); });
