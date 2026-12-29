@@ -1,7 +1,7 @@
 
 /* FF CATS v1: platform screen -> sub-categories (accounts, followers, likes ...) -> products, app-style */
 (function(){ try{
-  if(window.__ffCats) return; window.__ffCats=1;
+  if(window.__ffCats8) return; window.__ffCats8=1;
   var W=window, D=document;
   var PL={
     1132220743:{k:'tt',re:/تيك ?توك|tiktok/i,x:[1832009303]},
@@ -106,8 +106,8 @@
     }).sort(function(a,b){ return (!a.live)-(!b.live); });
   }
   function css(){
-    if(D.getElementById('ffcx-css')) return;
-    var st=D.createElement('style'); st.id='ffcx-css';
+    if(D.getElementById('ffcx-css8')) return;
+    var st=D.createElement('style'); st.id='ffcx-css8';
     st.textContent=[
       '.ffcx>*:not(.fa-top):not(.fa-ph):not(.ffcx-w){display:none!important}',
       '.ffcx-w{--cx-bg:#fff;--cx-bd:rgba(16,24,40,.07);--cx-tx:#171717;--cx-mu:#6B7280;--cx-gd:#C98500;--cx-ch:#F2F3F5;padding:0 0 calc(96px + env(safe-area-inset-bottom,0px));direction:rtl}',
